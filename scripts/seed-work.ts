@@ -51,10 +51,10 @@ const cases: Case[] = [
     imageUrl: '/work/kpc.webp',
   },
   {
-    slug: 'el-elyon-assisted-living',
-    title: 'El-Elyon Assisted Living',
+    slug: 'el-elyon-supported-living-homes',
+    title: 'El-Elyon Supported Living Homes',
     problem:
-      'El-Elyon Assisted Living runs homes across several locations. Care logs, staff records, fire drills and safety checks must be kept up to date and shown to state inspectors, and resident information has to stay private.',
+      'El-Elyon Supported Living Homes runs homes across several locations. Care logs, staff records, fire drills and safety checks must be kept up to date and shown to state inspectors, and resident information has to stay private.',
     solution:
       'A care management system that runs in kiosk mode on one designated laptop at each location. Staff can sign in only on that laptop, never from a phone or another computer. It covers daily care and health logs, shifts and staff documents, fire evacuation drills, water temperature checks and a tasks hub, and safety records print in the layout of the inspection templates.',
     result:
