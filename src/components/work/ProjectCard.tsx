@@ -31,7 +31,7 @@ export function ProjectCard({ project, index }: { project: WorkProject; index: n
             fill
             unoptimized
             sizes="(min-width: 768px) 40vw, 100vw"
-            className="object-cover"
+            className="object-cover object-left-top"
           />
         ) : (
           <span className="font-display absolute bottom-4 left-6 text-8xl font-extrabold text-brand-gold" aria-hidden="true">
