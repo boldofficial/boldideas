@@ -51,15 +51,15 @@ const cases: Case[] = [
     imageUrl: '/work/kpc.webp',
   },
   {
-    slug: 'el-elyon-properties',
-    title: 'El-Elyon Properties',
+    slug: 'el-elyon-assisted-living',
+    title: 'El-Elyon Assisted Living',
     problem:
-      'El-Elyon runs care homes where daily care logs, staff records, fire drills and safety checks must be kept up to date and shown to state inspectors on request.',
+      'El-Elyon Assisted Living runs homes across several locations. Care logs, staff records, fire drills and safety checks must be kept up to date and shown to state inspectors, and resident information has to stay private.',
     solution:
-      'A care management app staff can install on their phones: daily care and health logs, shifts and staff documents, fire evacuation drills, water temperature checks and a tasks hub. Inspectors get their own view, and safety records print in the layout of the inspection templates.',
+      'A care management system that runs in kiosk mode on one designated laptop at each location. Staff can sign in only on that laptop, never from a phone or another computer. It covers daily care and health logs, shifts and staff documents, fire evacuation drills, water temperature checks and a tasks hub, and safety records print in the layout of the inspection templates.',
     result:
-      'Staff record care and safety checks as they happen, and managers can show an inspector the full record from one app.',
-    tags: ['Custom software', 'Compliance', 'Installable app'],
+      'Resident records can only be opened on approved laptops, staff log care and safety checks as they happen, and managers run every location from one system.',
+    tags: ['Custom software', 'Kiosk system', 'Compliance'],
     imageUrl: null,
   },
   {
