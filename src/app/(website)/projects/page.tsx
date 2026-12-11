@@ -4,6 +4,7 @@ import { getProjects } from '@/actions/projects';
 import { ProjectCard } from '@/components/work/ProjectCard';
 import { ClosingCall } from '@/components/home/ClosingCall';
 import { Magnetic } from '@/components/motion/Magnetic';
+import { OwnProducts } from '@/components/work/OwnProducts';
 
 const description =
   'Case studies of websites, AI receptionists, automation and software built by Bold Ideas: the problem each client had, what we built and what changed.';
@@ -67,6 +68,7 @@ export default async function WorkPage() {
         )}
       </section>
 
+      <OwnProducts />
       {projects.length > 0 && <ClosingCall />}
     </>
   );
