@@ -1,5 +1,5 @@
 import React from 'react';
-import { ContactForm } from '@/components/CRMForms';
+import { ContactForm } from '@/components/contact/ContactForm';
 import { BookingForm } from '@/components/BookingForm';
 
 export default function TestFormsPage() {
