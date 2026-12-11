@@ -179,17 +179,13 @@ export default function PricingSection({ pricing, aiAddonPackages }: PricingSect
     setError(null);
 
     try {
-      const amount = pkg.oneTimePrice;
-
+      // The server looks up the package's name and price itself.
       const res = await fetch('/api/stripe/create-checkout-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           serviceSlug: pricing.serviceSlug,
-          packageName: pkg.name,
           packageSlug: pkg.slug,
-          amount,
-          monthlyPrice: pkg.monthlyPrice,
           customerName: name,
           customerEmail: email,
         }),
