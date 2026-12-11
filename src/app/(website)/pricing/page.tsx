@@ -1,50 +1,47 @@
-import Link from 'next/link';
-import PricingSection from '@/components/PricingSection';
-import { aiAddonPackages, getPricingForService } from '@/data/pricing';
+import { PackageBuilder } from '@/components/builder/PackageBuilder';
+import { SoftwareTiers } from '@/components/pricing/SoftwareTiers';
+import { PaymentTerms } from '@/components/pricing/PaymentTerms';
+import { PricingFaq } from '@/components/pricing/PricingFaq';
+import { catalog } from '@/data/catalog';
 
 export const metadata = {
-  title: 'Website Pricing | Bold Ideas',
+  title: 'Build a package | Bold Ideas pricing',
   description:
-    'Website development pricing for Bold Ideas, including Basic Website and custom website quote options.',
+    'Start from a base website, AI receptionist, automation or AI video package and add only the parts you need. Live estimates in Naira and US dollars.',
 };
 
-export default function PricingPage() {
-  const pricing = getPricingForService('websites');
+// Older links used the service page slugs; map them onto the builder's.
+const aliases: Record<string, string> = { 'ai-agents': 'ai-receptionist', 'workflow-automation': 'automation' };
+
+export default async function PricingPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
+  const { service } = await searchParams;
+  const requested = service ? aliases[service] ?? service : undefined;
+  const initialSlug = catalog.some((s) => s.slug === requested) ? requested : 'websites';
 
   return (
-    <main className="bg-white">
-      <section className="relative overflow-hidden bg-brand-navy pt-32 pb-14 md:pb-20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(249,186,81,0.16),transparent_28%),radial-gradient(circle_at_82%_22%,rgba(75,143,191,0.16),transparent_32%),linear-gradient(135deg,#061b35_0%,#082849_56%,#0b355f_100%)]" />
-
-        <div className="relative mx-auto max-w-[1280px] px-6 md:px-12 lg:px-20">
-          <nav
-            className="mb-4 flex items-center gap-3 text-xs font-black uppercase tracking-[0.18em] text-white/60"
-            aria-label="Breadcrumb"
-          >
-            <Link href="/" className="transition hover:text-brand-gold">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-brand-gold" aria-current="page">
-              Pricing
-            </span>
-          </nav>
-
-          <div className="max-w-4xl">
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-brand-gold">
-              Website Pricing
-            </p>
-            <h1 className="mt-4 max-w-3xl text-3xl font-extrabold text-white md:text-4xl lg:text-5xl">
-              Choose a simple website package or build a custom quote.
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-white/70 md:text-lg">
-              Start with a Basic Website at $795, or select the features you need for a premium custom build.
-            </p>
-          </div>
+    <>
+      <section className="sheet-grid border-b-2 border-brand-navy">
+        <div className="mx-auto max-w-[1320px] px-5 pb-14 pt-8 md:px-8 md:pb-20 md:pt-10">
+          <PackageBuilder
+            key={initialSlug}
+            initialSlug={initialSlug}
+            lead={
+              <>
+                <h1 className="font-display text-5xl font-extrabold leading-[0.98] tracking-[-0.025em] text-brand-navy md:text-6xl">
+                  Build your package
+                </h1>
+                <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink md:text-lg">
+                  Pick a service, tick the parts you need and watch the price update. Send it to us and we reply with a
+                  confirmed quote within one working day.
+                </p>
+              </>
+            }
+          />
         </div>
       </section>
-
-      {pricing && <PricingSection pricing={pricing} aiAddonPackages={aiAddonPackages} />}
-    </main>
+      <SoftwareTiers />
+      <PaymentTerms />
+      <PricingFaq />
+    </>
   );
 }

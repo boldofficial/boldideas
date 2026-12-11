@@ -1,31 +1,55 @@
 import { NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe';
+import { auth } from '@/lib/auth';
+import { getPricingForService } from '@/data/pricing';
 import { createPurchase, updatePurchaseStripeSession } from '@/actions/purchases';
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
+    // Prices, the package name and the buyer's account are never taken from the
+    // request body: anyone can edit it. Only the identifiers and contact details are.
     const {
-      serviceSlug,
-      packageName,
-      packageSlug,
-      amount,
-      monthlyPrice,
+      serviceSlug: requestedService,
+      packageSlug: requestedPackage,
       customerName,
       customerEmail,
       customerPhone,
-      userId,
     } = body;
 
-    const setupAmount = Number(amount || 0);
-    const recurringAmount = Number(monthlyPrice || 0);
-
-    if (!serviceSlug || !packageName || !packageSlug || (!setupAmount && !recurringAmount) || !customerName || !customerEmail) {
+    if (!requestedService || !requestedPackage || !customerName || !customerEmail) {
       return NextResponse.json(
-        { error: 'Missing required fields: serviceSlug, packageName, packageSlug, amount, customerName, customerEmail' },
+        { error: 'Missing required fields: serviceSlug, packageSlug, customerName, customerEmail' },
         { status: 400 }
       );
     }
+
+    // Look the package up inside the service it was offered under, so a slug
+    // cannot be paired with a different service's name or price.
+    const service = getPricingForService(String(requestedService));
+    const pkg = service?.packages.find((p) => p.slug === String(requestedPackage));
+
+    if (!service || !pkg) {
+      return NextResponse.json({ error: 'Unknown package' }, { status: 400 });
+    }
+
+    const serviceSlug = service.serviceSlug;
+    const packageSlug = pkg.slug;
+    const packageName = pkg.name;
+    const setupAmount = pkg.oneTimePrice;
+    const recurringAmount = pkg.monthlyPrice;
+
+    // Quote-only packages (no fixed price) cannot be bought through checkout.
+    if (!setupAmount && !recurringAmount) {
+      return NextResponse.json(
+        { error: 'This package is priced by quote. Please request a call back.' },
+        { status: 400 }
+      );
+    }
+
+    // Link the purchase to an account only from the signed-in session.
+    const authSession = await auth.api.getSession({ headers: req.headers });
+    const userId = authSession?.user?.id ?? null;
 
     const isRecurring = recurringAmount > 0;
     const initialChargeAmount = isRecurring ? setupAmount + recurringAmount : setupAmount;

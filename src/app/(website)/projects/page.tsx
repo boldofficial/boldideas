@@ -1,14 +1,14 @@
 
 import { getProjects } from "@/actions/projects";
 import Link from "next/link";
-import { Briefcase, MapPin, Sparkles } from "lucide-react";
+import { Briefcase, Sparkles } from "lucide-react";
 import ProjectsPage from "@/components/ProjectsPage";
 
 const baseUrl = "https://getboldideas.com";
 
 export const metadata = {
     title: "Mission Logs (Case Studies) | Bold Ideas",
-    description: "Real-world AI and automation deployments for Illinois and Wisconsin small businesses. See how we helped local companies build better websites and workflows.",
+    description: "Case studies of websites, AI and automation systems built for our clients, and what changed for each of them.",
 };
 
 export default async function Page() {
@@ -39,10 +39,6 @@ export default async function Page() {
                                 Case Studies
                             </span>
                             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-white/78">
-                                <MapPin className="h-4 w-4" />
-                                Illinois & Wisconsin
-                            </span>
-                            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-white/78">
                                 <Sparkles className="h-4 w-4" />
                                 Real Results
                             </span>
@@ -55,8 +51,7 @@ export default async function Page() {
                             <span className="text-brand-gold">for real businesses</span>.
                         </h1>
                         <p className="mt-4 max-w-2xl text-base leading-8 text-white/70 md:text-lg">
-                            Browse completed projects and outcome analysis for Illinois and Wisconsin
-                            small businesses that leveled up their digital infrastructure.
+                            Browse completed projects and what changed for each client.
                         </p>
                     </div>
                 </div>
