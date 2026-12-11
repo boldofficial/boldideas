@@ -205,7 +205,7 @@ export async function completePurchase(purchaseId: string, paymentIntentId: stri
               <p style="color: #64748b;">If you have any questions, reply to this email or contact us at <a href="mailto:support@getboldideas.com" style="color: #D4AF37;">support@getboldideas.com</a>.</p>
             </div>
             <div style="background: #f8fafc; padding: 24px; text-align: center; border-top: 1px solid #e2e8f0;">
-              <p style="color: #94a3b8; font-size: 12px; margin: 0;">Bold Ideas — Illinois & Wisconsin</p>
+              <p style="color: #94a3b8; font-size: 12px; margin: 0;">Bold Ideas — getboldideas.com</p>
             </div>
           </div>
         `,
@@ -378,7 +378,7 @@ export async function completeInvoicePayment(invoiceId: string, paymentIntentId:
                   <p style="color: #64748b;">If you have any questions, contact us at <a href="mailto:support@getboldideas.com" style="color: #D4AF37;">support@getboldideas.com</a>.</p>
                 </div>
                 <div style="background: #f8fafc; padding: 24px; text-align: center; border-top: 1px solid #e2e8f0;">
-                  <p style="color: #94a3b8; font-size: 12px; margin: 0;">Bold Ideas — Illinois & Wisconsin</p>
+                  <p style="color: #94a3b8; font-size: 12px; margin: 0;">Bold Ideas — getboldideas.com</p>
                 </div>
               </div>
             `,

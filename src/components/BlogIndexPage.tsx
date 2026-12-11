@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Calendar,
   Clock,
-  MapPin,
   Search,
   Sparkles,
 } from "lucide-react";
@@ -62,10 +61,6 @@ const BlogIndexPage: React.FC<BlogIndexPageProps> = ({ posts }) => {
 
             <div className="max-w-4xl">
               <div className="mb-6 inline-flex flex-wrap gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-brand-gold/30 bg-brand-gold/12 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-brand-gold">
-                  <MapPin className="h-4 w-4" />
-                  Illinois & Wisconsin
-                </span>
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-white/78">
                   <Sparkles className="h-4 w-4" />
                   Insights & Ideas
@@ -80,7 +75,7 @@ const BlogIndexPage: React.FC<BlogIndexPageProps> = ({ posts }) => {
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-8 text-white/70 md:text-lg">
                 Articles on websites, AI agents, workflow automation, and digital
-                marketing for Illinois and Wisconsin small businesses.
+                marketing for growing businesses.
               </p>
             </div>
           </div>
@@ -300,7 +295,7 @@ const BlogIndexPage: React.FC<BlogIndexPageProps> = ({ posts }) => {
                       <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">
                         Whether you need a website, an AI agent, or connected
                         follow-up systems — we build practical solutions for
-                        Illinois and Wisconsin businesses.
+                        businesses like yours.
                       </p>
                     </div>
                     <div className="flex flex-col gap-3 sm:flex-row md:flex-col">

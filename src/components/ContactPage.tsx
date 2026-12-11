@@ -30,9 +30,6 @@ const ContactPage: React.FC = () => {
               <span className="inline-flex items-center gap-2 rounded-full border border-brand-gold/30 bg-brand-gold/12 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-brand-gold">
                 Let&apos;s talk
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-white/78">
-                Illinois &amp; Wisconsin
-              </span>
             </div>
 
             <h1
@@ -81,9 +78,9 @@ const ContactPage: React.FC = () => {
                     <span className="mr-3 text-sm">📍</span> HQ_BASE
                   </h3>
                   <p className="text-slate-400 font-mono text-xs leading-relaxed uppercase tracking-wider">
-                    Illinois & Wisconsin
+                    Remote studio
                     <br />
-                    Remote Operations
+                    Clients in Nigeria and worldwide
                   </p>
                 </div>
 

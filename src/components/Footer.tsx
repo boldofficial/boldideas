@@ -1,87 +1,79 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import React from 'react';
+import Link from 'next/link';
 
-const Footer: React.FC = () => {
-    return (
-        <footer className="relative overflow-hidden border-t border-white/5 bg-brand-navy py-12">
-            <div className="absolute bottom-0 left-1/2 h-px w-full max-w-4xl -translate-x-1/2 bg-brand-gold/20 blur-md pointer-events-none"></div>
+const columns = [
+  {
+    title: 'Services',
+    links: [
+      { href: '/services/websites', label: 'Business websites' },
+      { href: '/services/ai-agents', label: 'AI receptionists' },
+      { href: '/services/workflow-automation', label: 'Workflow automation' },
+      { href: '/pricing?service=ai-video', label: 'AI video' },
+      { href: '/contact?service=software', label: 'Software and SaaS' },
+    ],
+  },
+  {
+    title: 'Studio',
+    links: [
+      { href: '/pricing', label: 'Build a package' },
+      { href: '/projects', label: 'Work' },
+      { href: '/about', label: 'About' },
+      { href: '/blog', label: 'Blog' },
+      { href: '/contact', label: 'Contact' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { href: '/privacy', label: 'Privacy' },
+      { href: '/terms', label: 'Terms' },
+    ],
+  },
+];
 
-            <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-16 lg:px-24">
-                <div className="mb-8 grid grid-cols-2 gap-16 md:grid-cols-4 lg:grid-cols-6">
-                    <div className="col-span-2">
-                        <div className="mb-8">
-                            <Link href="/" className="relative block h-20 w-72 rounded-md bg-white p-3">
-                                <Image
-                                    src="/boldideas_logo.png"
-                                    alt="Bold Ideas"
-                                    fill
-                                    className="object-contain"
-                                />
-                            </Link>
-                        </div>
-                        <p className="mb-12 max-w-sm text-base font-medium leading-relaxed text-white/60">
-                            Websites and practical AI agents for small businesses across Illinois and Wisconsin.
-                        </p>
-                        <div className="space-y-5">
-                            <div className="group flex items-center space-x-4 text-xs font-bold tracking-widest text-white/40">
-                                <span className="text-brand-gold">Region</span>
-                                <span className="h-px w-4 bg-white/10 transition-all group-hover:w-8"></span>
-                                <span>Illinois & Wisconsin</span>
-                            </div>
-                            <div className="flex items-center space-x-4 text-xs font-bold tracking-widest text-white/40">
-                                <span className="text-brand-gold">Comms</span>
-                                <span className="h-px w-4 bg-white/10"></span>
-                                <span>admin@getboldideas.com</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="lg:col-start-4">
-                        <h5 className="mb-8 text-xs font-black tracking-[0.3em] text-white">
-                            Solutions
-                        </h5>
-                        <ul className="space-y-5 text-sm font-bold tracking-widest text-white/40">
-                            <li><Link href="/services" className="transition-colors hover:text-brand-gold">Website Design</Link></li>
-                            <li><Link href="/services" className="transition-colors hover:text-brand-gold">Intake & Automation</Link></li>
-                            <li><Link href="/services" className="transition-colors hover:text-brand-gold">Workflow Automation</Link></li>
-                            <li><Link href="/services" className="transition-colors hover:text-brand-gold">Local SEO</Link></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h5 className="mb-8 text-xs font-black tracking-[0.3em] text-white">
-                            Company
-                        </h5>
-                        <ul className="space-y-5 text-sm font-bold tracking-widest text-white/40">
-                            <li><Link href="/" className="transition-colors hover:text-brand-gold">Home</Link></li>
-                            <li><Link href="/about" className="transition-colors hover:text-brand-gold">About Us</Link></li>
-                            <li><Link href="/locations" className="transition-colors hover:text-brand-gold">Service Areas</Link></li>
-                            <li><Link href="/contact" className="transition-colors hover:text-brand-gold">Contact</Link></li>
-                            <li><Link href="/privacy" className="transition-colors hover:text-brand-gold">Privacy</Link></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h5 className="mb-8 text-xs font-black tracking-[0.3em] text-white">
-                            Build With Us
-                        </h5>
-                        <ul className="space-y-5 text-sm font-bold tracking-widest text-white/40">
-                            <li><Link href="/book" className="transition-colors hover:text-brand-gold">Book a Call</Link></li>
-                            <li><Link href="/services" className="transition-colors hover:text-brand-gold">Services</Link></li>
-                            <li><Link href="/blog" className="transition-colors hover:text-brand-gold">Blog</Link></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div className="flex flex-col items-center justify-center gap-10 border-t border-white/5 pt-4 md:flex-row">
-                    <p className="text-center text-xs font-bold tracking-[0.4em] text-white/20">
-                        (c) 2026 Bold Ideas. All Rights Reserved.
-                    </p>
-                </div>
+export default function Footer() {
+  return (
+    <footer className="bg-brand-navy text-paper">
+      <div className="mx-auto grid max-w-[1320px] gap-10 px-5 py-14 md:grid-cols-[1fr_auto] md:px-8">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h2 className="text-sm font-bold text-brand-gold">{col.title}</h2>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="text-sm text-paper/80 hover:text-paper hover:underline">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-        </footer>
-    );
-};
+          ))}
+        </div>
 
-export default Footer;
+        {/* The drawing's title block: who drew it and how to reach them. */}
+        <div className="w-full border-2 border-paper/70 text-sm md:w-[380px]">
+          <div className="border-b-2 border-paper/70 bg-paper p-4">
+            <div className="relative h-12 w-40">
+              <Image src="/boldideas_logo.png" alt="Bold Ideas" fill className="object-contain object-left" sizes="160px" />
+            </div>
+          </div>
+          <dl className="grid grid-cols-[auto_1fr]">
+            <dt className="border-b border-r border-paper/40 px-4 py-2.5 text-paper/70">Studio</dt>
+            <dd className="border-b border-paper/40 px-4 py-2.5">Websites, AI and automation, made to fit</dd>
+            <dt className="border-b border-r border-paper/40 px-4 py-2.5 text-paper/70">Email</dt>
+            <dd className="border-b border-paper/40 px-4 py-2.5">
+              <a href="mailto:admin@getboldideas.com" className="hover:underline">admin@getboldideas.com</a>
+            </dd>
+            <dt className="border-r border-paper/40 px-4 py-2.5 text-paper/70">Prices</dt>
+            <dd className="px-4 py-2.5">Naira and US dollars</dd>
+          </dl>
+        </div>
+      </div>
+      <div className="border-t border-paper/20">
+        <p className="mx-auto max-w-[1320px] px-5 py-5 text-xs text-paper/60 md:px-8">© {new Date().getFullYear()} Bold Ideas. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+}

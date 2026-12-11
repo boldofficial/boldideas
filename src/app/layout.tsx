@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import AdminInitCheck from "@/components/auth/AdminInitCheck";
 
+// next/font downloads these at build time and serves them from this site.
+const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-jetbrains", display: "swap" });
+
 export const metadata: Metadata = {
-  title: "Bold Ideas Innovation | AI Digital Marketing & Automation Agency",
-  description: "AI Digital Marketing & Automation Agency serving Illinois and Wisconsin.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://getboldideas.com"),
+  title: "Bold Ideas | Websites, AI receptionists, automation and AI video",
+  description:
+    "A technology and AI studio. Start from a base package and add only what your business needs. Transparent prices in Naira and US dollars.",
 };
 
 export default function RootLayout({
@@ -13,8 +20,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${archivo.variable} ${jetbrains.variable}`}>
       <body className="antialiased text-slate-800">
+        <noscript>
+          <style>{`.reveal-words .reveal-word > span { transform: none !important; }`}</style>
+        </noscript>
         {children}
         <AdminInitCheck />
       </body>

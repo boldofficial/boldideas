@@ -13,6 +13,13 @@
   --color-brand-navy: #072a52;
   --color-brand-gold: #f9ba51;
   --color-brand-light: #F8FAFC;
+  --color-paper: #f6f4ee;
+  --color-paper-deep: #ebe7dc;
+  --color-rule: #9db0c6;
+  --color-ink: #0b1b2e;
+  --color-ink-soft: #3d5168;
+  --font-display: var(--font-archivo), 'Satoshi', Arial, sans-serif;
+  --font-part: var(--font-jetbrains), Consolas, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -96,7 +103,61 @@ body {
 
 /* Public-facing pages: Everything = Satoshi */
 .public-page {
-  font-family: 'Satoshi', Arial, Helvetica, sans-serif;
+  font-family: var(--font-archivo), 'Satoshi', Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.public-page ::selection { background: var(--color-brand-gold); color: var(--color-brand-navy); }
+.public-page :focus-visible { outline: 2px solid var(--color-brand-navy); outline-offset: 3px; }
+.public-page a { text-underline-offset: 0.2em; }
+
+/* The drafting sheet: a 24px unit grid every part and price sits on. */
+.sheet-grid {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-brand-navy) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-brand-navy) 7%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.font-display { font-family: var(--font-display); font-stretch: 112%; }
+.font-part { font-family: var(--font-part); }
+/* Hero mascot: pops in, waves once (and again on hover), blinks now and then; the word ring turns slowly. */
+@keyframes hero-pop { from { transform: scale(0.8); } }
+@keyframes hero-wave { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-22deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-16deg); } 80% { transform: rotate(6deg); } }
+@keyframes hero-wave-again { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-22deg); } 50% { transform: rotate(10deg); } 75% { transform: rotate(-12deg); } }
+@keyframes hero-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes hero-spin { to { transform: rotate(360deg); } }
+.hero-mascot { transform-box: view-box; transform-origin: 200px 160px; animation: hero-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.hero-arm { transform-box: view-box; transform-origin: 250px 152px; animation: hero-wave 1100ms ease-in-out 700ms; }
+.hero-mascot:hover .hero-arm { animation: hero-wave-again 800ms ease-in-out; }
+.hero-blink { transform-box: view-box; transform-origin: 200px 145px; animation: hero-blink 5s ease-in-out 2s infinite; }
+.hero-ring { transform-box: view-box; transform-origin: 200px 150px; animation: hero-spin 48s linear infinite; }
+/* Section headings: words rise from behind a mask once, on first view. */
+.reveal-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.reveal-word > span { display: inline-block; transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal-words[data-reveal='pending'] .reveal-word > span { transform: translateY(108%); }
+
+/* Magnetic buttons spring back when the cursor leaves. */
+.magnetic-inner { transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1); will-change: transform; }
+
+/* Ticker words lean with scroll speed (set from JS as --lean). */
+.ticker-track > div { transform: skewX(var(--lean, 0deg)); }
+
+/* Mascot pupils ease toward the cursor. */
+.mascot-pupil { transition: transform 140ms ease-out; }
+
+/* Stacking outcome cards: the covered card dims through --shade (set from JS). */
+.outcome-card { transition: transform 60ms linear; }
+.outcome-shade { opacity: var(--shade, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-words .reveal-word > span { transform: none !important; }
+  .magnetic-inner, .outcome-card { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-ring, .hero-blink, .hero-arm, .hero-mascot { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .public-page *, .public-page *::before, .public-page *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
 }
 
 .perfex-crm {
@@ -244,3 +305,4 @@ body {
     @apply bg-background text-foreground;
   }
 }
+/* world: assembly sheet, with motion */

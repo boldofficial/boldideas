@@ -6,7 +6,7 @@ const baseUrl = 'https://getboldideas.com';
 export const metadata = {
   title: "Blog — Bold Ideas | Websites, AI Agents & Automation",
   description:
-    "Practical articles on websites, AI agents, workflow automation, and digital marketing for Illinois and Wisconsin small businesses. Insights to help you grow.",
+    "Practical articles on websites, AI agents, workflow automation, and digital marketing for growing businesses. Insights to help you grow.",
   alternates: {
     canonical: `${baseUrl}/blog`,
   },
@@ -36,8 +36,6 @@ export const metadata = {
   },
   keywords: [
     "small business blog",
-    "Illinois business",
-    "Wisconsin business",
     "AI for small business",
     "website tips",
     "workflow automation",
@@ -58,7 +56,7 @@ export default async function BlogIndexRoute() {
       "@type": "CollectionPage",
       "@id": `${baseUrl}/blog#collectionpage`,
       "name": "Blog — Bold Ideas",
-      "description": "Practical articles on websites, AI agents, workflow automation, and digital marketing for Illinois and Wisconsin small businesses.",
+      "description": "Practical articles on websites, AI agents, workflow automation, and digital marketing for growing businesses.",
       "url": `${baseUrl}/blog`,
       "isPartOf": {
         "@id": `${baseUrl}/#organization`,
