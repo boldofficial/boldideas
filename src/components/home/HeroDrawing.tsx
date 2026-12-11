@@ -6,7 +6,7 @@ const RING_TEXT = 'WEBSITES • AI RECEPTIONISTS • AUTOMATION • AI VIDEO •
 const planets = [
   {
     at: [123, 86],
-    bg: 'fill-paper',
+    bg: 'fill-white',
     icon: <rect className="fill-brand-navy" x="-10" y="-7" width="20" height="14" rx="3" />,
   },
   {
@@ -27,13 +27,13 @@ const planets = [
   },
   {
     at: [123, 214],
-    bg: 'fill-paper',
+    bg: 'fill-white',
     icon: <path className="fill-brand-navy" d="M-4 -7 L-4 7 L8 0 Z" />,
   },
 ];
 
 /**
- * Hero art: a small gold AI helper waving from the centre, the services
+ * Hero art, drawn straight on the page: a small gold AI helper waving from the centre, the services
  * orbiting it, and a ring of words that turns slowly. The mascot waves once
  * on load, again on hover, blinks now and then, and its eyes follow the cursor.
  */
@@ -45,11 +45,10 @@ export function HeroDrawing() {
           <path id="hero-ring" d="M200 150 m-128 0 a128 128 0 1 1 256 0 a128 128 0 1 1 -256 0" />
         </defs>
 
-        <rect className="fill-brand-navy" width="400" height="300" rx="22" />
         <circle className="fill-none stroke-rule" cx="200" cy="150" r="100" strokeWidth="2" strokeDasharray="3 8" />
 
         <g className="hero-ring">
-          <text className="font-display fill-brand-gold" fontSize="12.5" fontWeight="900">
+          <text className="font-display fill-brand-navy" fontSize="12.5" fontWeight="900">
             <textPath href="#hero-ring" textLength="796" lengthAdjust="spacing">
               {RING_TEXT}
             </textPath>
@@ -58,13 +57,13 @@ export function HeroDrawing() {
 
         {planets.map(({ at: [x, y], bg, icon }, i) => (
           <g key={i} transform={`translate(${x} ${y})`}>
-            <circle className={bg} r="18" />
+            <circle className={`${bg} stroke-brand-navy`} r="18" strokeWidth="2" />
             {icon}
           </g>
         ))}
 
         <g className="hero-mascot">
-          <line className="stroke-paper" x1="200" y1="102" x2="200" y2="82" strokeWidth="5" />
+          <line className="stroke-brand-navy" x1="200" y1="102" x2="200" y2="82" strokeWidth="5" />
           <circle className="fill-brand-gold" cx="200" cy="76" r="8" />
           <path
             className="fill-brand-gold"
