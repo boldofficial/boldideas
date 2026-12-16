@@ -5,6 +5,7 @@ import { db } from '@/lib/db';
 import { accounts, users } from '@/lib/db/schema';
 import { and, eq, count, sql } from 'drizzle-orm';
 import { hashPassword } from 'better-auth/crypto';
+import { requireCurrentUser } from '@/lib/authz';
 
 function getErrorMessage(error: unknown, fallback: string) {
     if (!(error instanceof Error)) return fallback;
@@ -147,10 +148,10 @@ export async function checkAdminStatus() {
     }
 }
 
-export async function claimOrphanedAdminRole(userId: string) {
-    if (!userId) return { success: false };
-
+// Only the signed-in user can claim the admin role, and only while no admin exists.
+export async function claimOrphanedAdminRole() {
     try {
+        const { id: userId } = await requireCurrentUser();
         const result = await db.select({ count: count() }).from(users).where(eq(users.role, 'admin'));
         const adminCount = result[0]?.count || 0;
 

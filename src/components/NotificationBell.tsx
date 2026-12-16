@@ -35,7 +35,7 @@ export default function NotificationBell() {
     const fetchNotifications = async () => {
         if (!user) return;
         setLoading(true);
-        const { data } = await getNotifications(user.id);
+        const { data } = await getNotifications();
         setNotifications(data || []);
         setUnreadCount(data?.filter((n: Notification) => !n.isRead).length || 0);
         setLoading(false);
@@ -43,7 +43,7 @@ export default function NotificationBell() {
 
     const fetchUnreadCount = async () => {
         if (!user) return;
-        const { count } = await getUnreadCount(user.id);
+        const { count } = await getUnreadCount();
         setUnreadCount(count || 0);
     };
 
@@ -57,7 +57,7 @@ export default function NotificationBell() {
 
     const handleMarkAllRead = async () => {
         if (!user) return;
-        await markAllNotificationsRead(user.id);
+        await markAllNotificationsRead();
         setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
         setUnreadCount(0);
     };

@@ -3,10 +3,14 @@
 import { db } from '@/lib/db';
 import { projectMembers, internalProjects, tasks, users } from '@/lib/db/schema';
 import { eq, desc, sql } from 'drizzle-orm';
+import { requireStaffOrAdmin } from '@/lib/authz';
+
+// Each action reads the signed-in team member from the session.
 
 // Get all projects a staff member is assigned to
-export async function getStaffProjects(userId: string) {
+export async function getStaffProjects() {
     try {
+        const { id: userId } = await requireStaffOrAdmin();
         // Get project IDs where user is a member
         const memberProjects = await db.select({
             projectId: projectMembers.projectId
@@ -70,8 +74,9 @@ export async function getStaffProjects(userId: string) {
 }
 
 // Get tasks assigned to a staff member
-export async function getStaffTasks(userId: string) {
+export async function getStaffTasks() {
     try {
+        const { id: userId } = await requireStaffOrAdmin();
         const data = await db.select({
             id: tasks.id,
             title: tasks.title,
@@ -98,8 +103,9 @@ export async function getStaffTasks(userId: string) {
 }
 
 // Get staff dashboard stats
-export async function getStaffStats(userId: string) {
+export async function getStaffStats() {
     try {
+        const { id: userId } = await requireStaffOrAdmin();
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const tomorrow = new Date(today);

@@ -4,11 +4,16 @@ import { db } from '@/lib/db';
 import { directMessages, users } from '@/lib/db/schema';
 import { eq, desc, or, and, sql } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
-import { createNotification } from './notifications';
+import { createNotification } from '@/lib/notifications';
+import { requireCurrentUser, AuthzError } from '@/lib/authz';
+
+// Every action acts as the signed-in user; the browser never says who it is.
+const TEAM_ROLES = ['admin', 'staff'];
 
 // Get all conversations for a user (grouped by the other party)
-export async function getConversations(userId: string) {
+export async function getConversations() {
     try {
+        const { id: userId } = await requireCurrentUser();
         // Get all messages where user is sender or recipient
         const messages = await db.select({
             id: directMessages.id,
@@ -69,8 +74,9 @@ export async function getConversations(userId: string) {
 }
 
 // Get messages between two users
-export async function getMessages(userId: string, otherUserId: string) {
+export async function getMessages(otherUserId: string) {
     try {
+        const { id: userId } = await requireCurrentUser();
         const messages = await db.select({
             id: directMessages.id,
             senderId: directMessages.senderId,
@@ -105,32 +111,38 @@ export async function getMessages(userId: string, otherUserId: string) {
 
 // Send a new message
 export async function sendMessage(
-    senderId: string,
     recipientId: string,
     content: string,
     subject?: string,
     projectId?: string
 ) {
     try {
+        const sender = await requireCurrentUser();
+        const senderId = sender.id;
+        const text = String(content ?? '').trim().slice(0, 5000);
+        if (!text) return { success: false, error: 'Message is empty' };
+
+        // Messages always involve the team: clients can write to staff, not to each other.
+        const [recipient] = await db.select({ role: users.role }).from(users).where(eq(users.id, recipientId));
+        if (!recipient) return { success: false, error: 'Recipient not found' };
+        if (!TEAM_ROLES.includes(sender.role || '') && !TEAM_ROLES.includes(recipient.role || '')) {
+            throw new AuthzError('You can only message the Bold Ideas team');
+        }
+
         await db.insert(directMessages).values({
             senderId,
             recipientId,
-            content,
+            content: text,
             subject: subject || null,
             projectId: projectId || null,
         });
-
-        // Get sender details for notification
-        const [sender] = await db.select({ name: users.name, email: users.email })
-            .from(users)
-            .where(eq(users.id, senderId));
 
         // Create notification for recipient
         await createNotification(
             recipientId,
             'message',
             `New message from ${sender?.name || sender?.email || 'Someone'}`,
-            content.substring(0, 100),
+            text.substring(0, 100),
             '/staff/inbox' // or determine based on recipient role
         );
 
@@ -146,8 +158,9 @@ export async function sendMessage(
 }
 
 // Get unread message count
-export async function getUnreadMessageCount(userId: string) {
+export async function getUnreadMessageCount() {
     try {
+        const { id: userId } = await requireCurrentUser();
         const messages = await db.select()
             .from(directMessages)
             .where(and(

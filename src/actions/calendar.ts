@@ -3,9 +3,11 @@
 import { db } from '@/lib/db';
 import { tasks, milestones, internalProjects } from '@/lib/db/schema';
 import { eq, and, gte, lte, or } from 'drizzle-orm';
+import { requireStaffOrAdmin } from '@/lib/authz';
 
 export async function getCalendarData(month: number, year: number) {
     try {
+        await requireStaffOrAdmin();
         const startDate = new Date(year, month, 1);
         const endDate = new Date(year, month + 1, 0, 23, 59, 59);
 

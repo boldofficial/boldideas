@@ -410,7 +410,15 @@ export async function syncZohoInbox(limit = 30) {
     return syncZohoInboxInternal(limit);
 }
 
-export async function syncZohoInboxForSystem(limit = 30) {
+/**
+ * For the cron route. Every export here is callable from the browser, so the
+ * shared secret is checked inside the action itself, not only in the route.
+ */
+export async function syncZohoInboxForSystem(secret: string, limit = 30) {
+    const configured = process.env.EMAIL_SYNC_SECRET;
+    if (!configured || secret !== configured) {
+        return { success: false, error: 'Unauthorized' };
+    }
     return syncZohoInboxInternal(limit);
 }
 

@@ -4,6 +4,7 @@ import { db } from '@/lib/db';
 import { messages } from '@/lib/db/schema';
 import { resend } from '@/lib/resend';
 import { createWebsiteLead } from './crm';
+import { requireStaffOrAdmin } from '@/lib/authz';
 
 export async function submitContactForm(formData: FormData) {
     const name = formData.get('name') as string;
@@ -129,6 +130,7 @@ export async function submitContactForm(formData: FormData) {
 
 export async function getMessages() {
     try {
+        await requireStaffOrAdmin();
         const { desc } = await import('drizzle-orm');
         const data = await db.select().from(messages).orderBy(desc(messages.createdAt));
         return { success: true, data };
@@ -140,6 +142,7 @@ export async function getMessages() {
 
 export async function markAsRead(id: string) {
     try {
+        await requireStaffOrAdmin();
         const { eq } = await import('drizzle-orm');
         await db.update(messages).set({ status: 'read' }).where(eq(messages.id, id));
         return { success: true };
@@ -154,6 +157,8 @@ export async function sendResponse(id: string, email: string, clientName: string
     console.log(`[sendResponse] API Key Present: ${!!process.env.RESEND_API_KEY}`);
     
     try {
+    
+        await requireStaffOrAdmin();
         const { eq } = await import('drizzle-orm');
         
 // 1. Send Email
@@ -237,6 +242,7 @@ export async function sendResponse(id: string, email: string, clientName: string
 
 export async function markAsUnread(id: string) {
     try {
+        await requireStaffOrAdmin();
         const { eq } = await import('drizzle-orm');
         await db.update(messages).set({ status: 'new' }).where(eq(messages.id, id));
         return { success: true };
@@ -247,6 +253,7 @@ export async function markAsUnread(id: string) {
 
 export async function deleteMessage(id: string) {
     try {
+        await requireStaffOrAdmin();
         const { eq } = await import('drizzle-orm');
         await db.delete(messages).where(eq(messages.id, id));
         return { success: true };

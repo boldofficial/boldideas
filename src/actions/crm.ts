@@ -4,7 +4,7 @@ import { db } from '@/lib/db';
 import { leads, interactions, users, internalProjects, invoices, invoiceItems } from '@/lib/db/schema';
 import { eq, desc, or, sql, inArray } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
-import { createNotification } from './notifications';
+import { createNotification } from '@/lib/notifications';
 import { authzError, requireAdmin, requireStaffOrAdmin } from '@/lib/authz';
 
 function getOptionalString(formData: FormData, key: string) {

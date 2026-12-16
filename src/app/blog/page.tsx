@@ -1,4 +1,4 @@
-import { getPosts } from '@/actions/blog';
+import { getPublishedPosts } from '@/actions/blog';
 import BlogIndexPage from '@/components/BlogIndexPage';
 
 const baseUrl = 'https://getboldideas.com';
@@ -46,7 +46,7 @@ export const metadata = {
 };
 
 export default async function BlogIndexRoute() {
-    const { data: posts } = await getPosts();
+    const { data: posts } = await getPublishedPosts();
 
     // Filter for published posts only
     const publishedPosts = posts?.filter(post => post.status === 'published') || [];

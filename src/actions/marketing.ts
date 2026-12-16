@@ -5,11 +5,13 @@ import { campaigns, sequences, sequenceSteps, automations, sequenceEnrollments, 
 import { eq, desc, and, or, lte, isNotNull } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { resend } from '@/lib/resend';
+import { requireStaffOrAdmin } from '@/lib/authz';
 
 // --- Campaigns ---
 
 export async function getCampaigns() {
     try {
+        await requireStaffOrAdmin();
         const data = await db.select().from(campaigns).orderBy(desc(campaigns.createdAt));
         return { success: true, data };
     } catch (error) {
@@ -25,6 +27,8 @@ export async function createCampaign(formData: FormData) {
     const scheduledAt = formData.get('scheduledAt') as string;
 
     try {
+
+        await requireStaffOrAdmin();
         await db.insert(campaigns).values({
             subject,
             content,
@@ -42,6 +46,7 @@ export async function createCampaign(formData: FormData) {
 
 export async function deleteCampaign(campaignId: string) {
     try {
+        await requireStaffOrAdmin();
         await db.delete(campaigns).where(eq(campaigns.id, campaignId));
         revalidatePath('/admin/marketing');
         return { success: true };
@@ -55,6 +60,7 @@ export async function deleteCampaign(campaignId: string) {
  */
 export async function sendCampaign(campaignId: string) {
     try {
+        await requireStaffOrAdmin();
         // 1. Get campaign details
         const [campaign] = await db.select().from(campaigns).where(eq(campaigns.id, campaignId)).limit(1);
         if (!campaign) return { success: false, error: 'Campaign not found' };
@@ -138,6 +144,7 @@ export async function sendCampaign(campaignId: string) {
 
 export async function getSequences() {
     try {
+        await requireStaffOrAdmin();
         const data = await db.select().from(sequences).orderBy(desc(sequences.createdAt));
         // Fetch steps for each sequence
         const sequencesWithSteps = await Promise.all(data.map(async (seq) => {
@@ -154,6 +161,7 @@ export async function getSequences() {
 
 export async function createSequence(name: string, description: string, steps: any[]) {
     try {
+        await requireStaffOrAdmin();
         const [newSequence] = await db.insert(sequences).values({
             name,
             description,
@@ -184,6 +192,7 @@ export async function createSequence(name: string, description: string, steps: a
  */
 export async function processSequenceStep(enrollmentId: string) {
     try {
+        await requireStaffOrAdmin();
         // 1. Get enrollment with sequence info
         const [enrollment] = await db.select().from(sequenceEnrollments).where(eq(sequenceEnrollments.id, enrollmentId)).limit(1);
         if (!enrollment) return { success: false, error: 'Enrollment not found' };
@@ -268,6 +277,7 @@ export async function processSequenceStep(enrollmentId: string) {
  */
 export async function processDueSequences() {
     try {
+        await requireStaffOrAdmin();
         const now = new Date();
         const dueEnrollments = await db.select()
             .from(sequenceEnrollments)
@@ -299,6 +309,7 @@ export async function processDueSequences() {
 
 export async function getAutomations() {
     try {
+        await requireStaffOrAdmin();
         const data = await db.select().from(automations).orderBy(desc(automations.createdAt));
         return { success: true, data };
     } catch (error) {
@@ -314,6 +325,8 @@ export async function createAutomation(formData: FormData) {
     const actionValue = formData.get('actionValue') as string;
 
     try {
+
+        await requireStaffOrAdmin();
         await db.insert(automations).values({
             name,
             triggerType,
@@ -332,6 +345,7 @@ export async function createAutomation(formData: FormData) {
 
 export async function enrollInSequence(sequenceId: string, leadId?: string, userId?: string) {
     try {
+        await requireStaffOrAdmin();
         // Get first step delay
         const [firstStep] = await db.select().from(sequenceSteps)
             .where(eq(sequenceSteps.sequenceId, sequenceId))

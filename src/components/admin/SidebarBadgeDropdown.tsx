@@ -113,7 +113,7 @@ export default function SidebarBadgeDropdown({ badgeKey, count, collapsed, onNav
             let result: DropdownItem[] = [];
 
             if (badgeKey === 'messages') {
-                const res = await getConversations(user.id);
+                const res = await getConversations();
                 if (res.success && res.data) {
                     result = res.data
                         .filter((c: any) => c.unreadCount > 0)

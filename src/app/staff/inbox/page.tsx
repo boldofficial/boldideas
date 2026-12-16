@@ -44,7 +44,7 @@ export default function StaffInboxPage() {
     const fetchConversations = async () => {
         if (!user) return;
         setLoading(true);
-        const { data } = await getConversations(user.id);
+        const { data } = await getConversations();
         setConversations(data || []);
         setLoading(false);
     };
@@ -52,7 +52,7 @@ export default function StaffInboxPage() {
     const openConversation = async (conv: Conversation) => {
         if (!user) return;
         setSelectedConversation(conv);
-        const { data } = await getMessages(user.id, conv.partnerId);
+        const { data } = await getMessages(conv.partnerId);
         setMessages(data || []);
         // Update unread count locally
         setConversations(prev => prev.map(c =>
@@ -63,11 +63,11 @@ export default function StaffInboxPage() {
     const handleSendMessage = async () => {
         if (!user || !selectedConversation || !newMessage.trim()) return;
         setSending(true);
-        await sendMessage(user.id, selectedConversation.partnerId, newMessage);
+        await sendMessage(selectedConversation.partnerId, newMessage);
         setNewMessage('');
 
         // Refresh messages
-        const { data } = await getMessages(user.id, selectedConversation.partnerId);
+        const { data } = await getMessages(selectedConversation.partnerId);
         setMessages(data || []);
         setSending(false);
     };

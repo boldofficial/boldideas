@@ -4,7 +4,7 @@ import { db } from '@/lib/db';
 import { tickets, ticketAttachments, ticketComments, cannedResponses, ticketActivity, users, internalProjects } from '@/lib/db/schema';
 import { eq, desc, and, or, isNull, sql } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
-import { createNotification } from './notifications';
+import { createNotification } from '@/lib/notifications';
 import { savePublicUpload } from '@/lib/uploads';
 import { requireCurrentUser, requireStaffOrAdmin } from '@/lib/authz';
 
@@ -304,8 +304,9 @@ export async function getAllTickets(filters?: { status?: string; priority?: stri
 /**
  * Update ticket status
  */
-export async function updateTicketStatus(ticketId: string, status: TicketStatus, userId: string) {
+export async function updateTicketStatus(ticketId: string, status: TicketStatus) {
   try {
+    await requireStaffOrAdmin();
     await db.update(tickets)
       .set({ status, updatedAt: new Date() })
       .where(eq(tickets.id, ticketId));
@@ -403,16 +404,16 @@ export async function addTicketAttachment(
   ticketId: string,
   name: string,
   url: string,
-  sizeBytes: number,
-  uploadedBy: string
+  sizeBytes: number
 ) {
   try {
+    const access = await requireTicketAccess(ticketId);
     await db.insert(ticketAttachments).values({
       ticketId,
       name,
       url,
       sizeBytes,
-      uploadedBy,
+      uploadedBy: access.user.id,
     });
 
     revalidatePath(`/client/tickets/${ticketId}`);
@@ -430,6 +431,7 @@ export async function addTicketAttachment(
  */
 export async function getStaffForAssignment() {
   try {
+      await requireStaffOrAdmin();
     const staff = await db.select({
       id: users.id,
       name: users.name,
@@ -605,7 +607,8 @@ export async function postTicketComment(
 /**
  * Log ticket activity for audit trail
  */
-export async function logTicketActivity(
+// Internal only: not exported, so it is not a server action the browser can call.
+async function logTicketActivity(
   ticketId: string,
   userId: string | null,
   action: string,
@@ -630,6 +633,7 @@ export async function logTicketActivity(
  */
 export async function getTicketActivity(ticketId: string) {
   try {
+      await requireStaffOrAdmin();
     const logs = await db
       .select({
         id: ticketActivity.id,
@@ -658,6 +662,7 @@ export async function getTicketActivity(ticketId: string) {
  */
 export async function getCannedResponses(department?: string) {
   try {
+      await requireStaffOrAdmin();
     let query = db.select().from(cannedResponses);
     
     if (department) {

@@ -1,4 +1,4 @@
-import { getPosts } from "@/actions/blog";
+import { getPublishedPosts } from "@/actions/blog";
 import { HomeHero } from "@/components/home/HomeHero";
 import { ServiceTicker } from "@/components/home/ServiceTicker";
 import { OutcomeIndex } from "@/components/home/OutcomeIndex";
@@ -44,7 +44,7 @@ export const metadata = {
 };
 
 export default async function Home() {
-  const { data: allPosts } = await getPosts();
+  const { data: allPosts } = await getPublishedPosts();
   const latestPosts = (allPosts ?? []).filter((p) => p.status === "published").slice(0, 3);
 
   return (

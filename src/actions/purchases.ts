@@ -1,13 +1,16 @@
-'use server'
+// Server-only module, deliberately NOT 'use server': these run from the Stripe
+// routes and server pages, so none of them should be callable from the browser.
 
 import { db } from '@/lib/db';
 import { purchases, invoices, invoiceItems, receipts, users, notifications } from '@/lib/db/schema';
 import { eq, desc, and } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { resend } from '@/lib/resend';
+import { requireAdmin } from '@/lib/authz';
 
 export async function getPurchases() {
   try {
+    await requireAdmin();
     const data = await db.select().from(purchases).orderBy(desc(purchases.createdAt));
     return { success: true, data };
   } catch (error) {
@@ -252,7 +255,7 @@ Payment:  ${paymentIntentId}
     revalidatePath(`/admin/finance/invoice/${invoice.id}`);
 
     // Log activity
-    const { recordActivity } = await import('./activity');
+    const { recordActivity } = await import('@/lib/activity');
     await recordActivity({
       userId: null,
       action: 'purchase_completed',
@@ -393,7 +396,7 @@ export async function completeInvoicePayment(invoiceId: string, paymentIntentId:
     revalidatePath(`/admin/finance/invoice/${invoiceId}`);
 
     // Log activity
-    const { recordActivity } = await import('./activity');
+    const { recordActivity } = await import('@/lib/activity');
     await recordActivity({
       userId: null,
       action: 'invoice_paid_via_stripe',

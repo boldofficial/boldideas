@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
 
     const limitParam = Number(request.nextUrl.searchParams.get('limit') || 40);
     const limit = Number.isFinite(limitParam) ? Math.min(Math.max(limitParam, 1), 100) : 40;
-    const result = await syncZohoInboxForSystem(limit);
+    const result = await syncZohoInboxForSystem(providedSecret ?? '', limit);
 
     return NextResponse.json(result, { status: result.success ? 200 : 500 });
 }

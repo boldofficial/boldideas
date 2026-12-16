@@ -4,8 +4,8 @@ import { db } from '@/lib/db';
 import { payments, receipts, invoices, expenses, bankAccounts, companySettings, users } from '@/lib/db/schema';
 import { eq, desc, sql, and, gte, lte } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
-import { recordActivity } from './activity';
-import { createNotification } from './notifications';
+import { recordActivity } from '@/lib/activity';
+import { createNotification } from '@/lib/notifications';
 import { savePublicUpload } from '@/lib/uploads';
 import { requireAdmin } from '@/lib/authz';
 
@@ -19,6 +19,7 @@ export async function recordPayment(data: {
     createdBy?: string;
 }) {
     try {
+        await requireAdmin();
         // Get current invoice
         const [invoice] = await db.select().from(invoices).where(eq(invoices.id, data.invoiceId)).limit(1);
         if (!invoice) return { success: false, error: 'Invoice not found' };
@@ -91,6 +92,7 @@ export async function recordPayment(data: {
 
 export async function getPaymentsByInvoice(invoiceId: string) {
     try {
+        await requireAdmin();
         const data = await db.select().from(payments)
             .where(eq(payments.invoiceId, invoiceId))
             .orderBy(desc(payments.paymentDate));
@@ -109,6 +111,7 @@ export async function createReceipt(data: {
     paymentReference?: string;
 }) {
     try {
+        await requireAdmin();
         // Generate receipt number
         const count = await db.select({ id: receipts.id }).from(receipts);
         const receiptNumber = `RCP-${new Date().getFullYear()}-${(count.length + 1).toString().padStart(4, '0')}`;
@@ -148,6 +151,7 @@ export async function createReceipt(data: {
 
 export async function getReceiptByInvoice(invoiceId: string) {
     try {
+        await requireAdmin();
         const [receipt] = await db.select().from(receipts)
             .where(eq(receipts.invoiceId, invoiceId))
             .limit(1);
@@ -159,6 +163,7 @@ export async function getReceiptByInvoice(invoiceId: string) {
 
 export async function getReceiptDetails(receiptId: string) {
     try {
+        await requireAdmin();
         const [receipt] = await db.select().from(receipts)
             .where(eq(receipts.id, receiptId))
             .limit(1);
@@ -189,6 +194,7 @@ export async function createExpense(data: {
     createdBy?: string;
 }) {
     try {
+        await requireAdmin();
         const [expense] = await db.insert(expenses).values({
             category: data.category,
             description: data.description || null,
@@ -227,6 +233,7 @@ export async function createExpense(data: {
 
 export async function getExpenses(filters?: { category?: string; startDate?: string; endDate?: string }) {
     try {
+        await requireAdmin();
         let query = db.select().from(expenses);
 
         // Apply filters if provided
@@ -254,6 +261,7 @@ export async function getExpenses(filters?: { category?: string; startDate?: str
 
 export async function deleteExpense(expenseId: string) {
     try {
+        await requireAdmin();
         await db.delete(expenses).where(eq(expenses.id, expenseId));
         revalidatePath('/admin/finance');
         return { success: true };
@@ -272,6 +280,7 @@ export async function createBankAccount(data: {
     isPrimary?: boolean;
 }) {
     try {
+        await requireAdmin();
         // If setting as primary, unset other primary accounts
         if (data.isPrimary) {
             await db.update(bankAccounts).set({ isPrimary: false });
@@ -294,6 +303,7 @@ export async function createBankAccount(data: {
 
 export async function getBankAccounts() {
     try {
+        await requireAdmin();
         const data = await db.select().from(bankAccounts).orderBy(desc(bankAccounts.createdAt));
         return { success: true, data };
     } catch (error) {
@@ -311,6 +321,8 @@ export async function getFinanceAnalytics(year?: number) {
     const endOfLastYear = new Date(targetYear - 1, 11, 31, 23, 59, 59);
 
     try {
+
+        await requireAdmin();
         // Current year invoices
         const currentYearInvoices = await db.select().from(invoices)
             .where(and(

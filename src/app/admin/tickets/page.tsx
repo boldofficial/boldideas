@@ -66,7 +66,7 @@ export default function AdminTicketsPage() {
   }, [filterStatus, filterPriority, showUnassigned]);
 
   const handleStatusChange = async (ticketId: string, newStatus: TicketStatus) => {
-    await updateTicketStatus(ticketId, newStatus, '');
+    await updateTicketStatus(ticketId, newStatus);
     fetchData();
   };
 

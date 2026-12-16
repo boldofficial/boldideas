@@ -44,7 +44,7 @@ export default function ClientMessagesPage() {
     const fetchConversations = async () => {
         if (!user) return;
         setLoading(true);
-        const { data } = await getConversations(user.id);
+        const { data } = await getConversations();
         setConversations(data || []);
         setLoading(false);
     };
@@ -52,7 +52,7 @@ export default function ClientMessagesPage() {
     const openConversation = async (conv: Conversation) => {
         if (!user) return;
         setSelectedConversation(conv);
-        const { data } = await getMessages(user.id, conv.partnerId);
+        const { data } = await getMessages(conv.partnerId);
         setMessages(data || []);
         setConversations(prev => prev.map(c =>
             c.partnerId === conv.partnerId ? { ...c, unreadCount: 0 } : c
@@ -62,10 +62,10 @@ export default function ClientMessagesPage() {
     const handleSendMessage = async () => {
         if (!user || !selectedConversation || !newMessage.trim()) return;
         setSending(true);
-        await sendMessage(user.id, selectedConversation.partnerId, newMessage);
+        await sendMessage(selectedConversation.partnerId, newMessage);
         setNewMessage('');
 
-        const { data } = await getMessages(user.id, selectedConversation.partnerId);
+        const { data } = await getMessages(selectedConversation.partnerId);
         setMessages(data || []);
         setSending(false);
     };

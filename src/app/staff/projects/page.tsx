@@ -24,7 +24,7 @@ export default function StaffProjectsPage() {
     useEffect(() => {
         const fetchProjects = async () => {
             if (user) {
-                const { data } = await getStaffProjects(user.id);
+                const { data } = await getStaffProjects();
                 setProjects(data || []);
                 setLoading(false);
             }

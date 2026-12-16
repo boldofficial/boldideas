@@ -177,7 +177,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     if (!user) return;
     const fetchCounts = async () => {
       const [msgRes, tktRes] = await Promise.all([
-        getUnreadMessageCount(user.id),
+        getUnreadMessageCount(),
         getOpenTicketCount(),
       ]);
       setBadgeCounts({

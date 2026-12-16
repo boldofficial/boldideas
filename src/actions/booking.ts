@@ -3,7 +3,7 @@
 import { db } from '@/lib/db';
 import { leads, tasks } from '@/lib/db/schema';
 import { revalidatePath } from 'next/cache';
-import { createNotification } from './notifications';
+import { createNotification } from '@/lib/notifications';
 
 function getOptionalString(formData: FormData, key: string) {
     const value = formData.get(key);

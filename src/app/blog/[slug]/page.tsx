@@ -1,4 +1,4 @@
-import { getPostBySlug, getPosts, getBlogComments } from '@/actions/blog';
+import { getPostBySlug, getPublishedPosts, getBlogComments } from '@/actions/blog';
 import BlogPostPage from '@/components/BlogPostPage';
 import { notFound } from 'next/navigation';
 
@@ -6,7 +6,7 @@ export default async function BlogPostRoute({ params }: { params: Promise<{ slug
     const { slug } = await params;
     const [postRes, allPostsRes] = await Promise.all([
         getPostBySlug(slug),
-        getPosts()
+        getPublishedPosts()
     ]);
 
     if (!postRes.success || !postRes.data) {
