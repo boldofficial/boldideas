@@ -57,7 +57,7 @@ export default function AdminMessagesPage() {
     const fetchConversations = async () => {
         if (!user) return;
         setLoading(true);
-        const { data } = await getConversations(user.id);
+        const { data } = await getConversations();
         setConversations(data || []);
         setLoading(false);
     };
@@ -71,7 +71,7 @@ export default function AdminMessagesPage() {
     const openConversation = async (conv: Conversation) => {
         if (!user) return;
         setSelectedConversation(conv);
-        const { data } = await getMessages(user.id, conv.partnerId);
+        const { data } = await getMessages(conv.partnerId);
         setMessages(data || []);
         setConversations(prev => prev.map(c =>
             c.partnerId === conv.partnerId ? { ...c, unreadCount: 0 } : c
@@ -81,10 +81,10 @@ export default function AdminMessagesPage() {
     const handleSendMessage = async () => {
         if (!user || !selectedConversation || !newMessage.trim()) return;
         setSending(true);
-        await sendMessage(user.id, selectedConversation.partnerId, newMessage);
+        await sendMessage(selectedConversation.partnerId, newMessage);
         setNewMessage('');
 
-        const { data } = await getMessages(user.id, selectedConversation.partnerId);
+        const { data } = await getMessages(selectedConversation.partnerId);
         setMessages(data || []);
         setSending(false);
     };
@@ -93,7 +93,7 @@ export default function AdminMessagesPage() {
         if (!user || !selectedRecipient || !initialMessage.trim()) return;
         setSending(true);
 
-        await sendMessage(user.id, selectedRecipient.id, initialMessage);
+        await sendMessage(selectedRecipient.id, initialMessage);
 
         // Refresh conversations and open the new one
         await fetchConversations();
@@ -111,7 +111,7 @@ export default function AdminMessagesPage() {
         };
 
         setSelectedConversation(newConv);
-        const { data } = await getMessages(user.id, selectedRecipient.id);
+        const { data } = await getMessages(selectedRecipient.id);
         setMessages(data || []);
 
         setShowNewMessageModal(false);

@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { RevealWords } from '@/components/motion/RevealWords';
+import { WHATSAPP_GREETING, whatsappDisplay, whatsappUrl } from '@/lib/contact-channels';
+import { DEFAULT_OG_IMAGE } from '@/lib/site';
 
 const description =
   'Tell Bold Ideas what your business needs. Send a message, email us or book a free call. We reply within one working day.';
@@ -11,10 +13,10 @@ export const metadata: Metadata = {
   title: 'Contact | Bold Ideas',
   description,
   alternates: { canonical: '/contact' },
-  openGraph: { title: 'Contact Bold Ideas', description, url: 'https://getboldideas.com/contact', siteName: 'Bold Ideas', type: 'website' },
+  openGraph: { title: 'Contact Bold Ideas', description, url: 'https://getboldideas.com/contact', siteName: 'Bold Ideas', type: 'website', images: [DEFAULT_OG_IMAGE] },
 };
 
-const routes = [
+const baseRoutes = [
   { href: 'mailto:admin@getboldideas.com', title: 'admin@getboldideas.com', text: 'Best for longer briefs or files.' },
   { href: '/book', title: 'Book a free call', text: 'A 30-minute video call at a time that suits you.' },
   { href: '/pricing', title: 'Build a package first', text: 'See an estimate before we talk.' },
@@ -27,6 +29,11 @@ const next = [
 ];
 
 export default function ContactPage() {
+  const whatsapp = whatsappUrl(WHATSAPP_GREETING);
+  const routes = whatsapp
+    ? [{ href: whatsapp, title: `WhatsApp ${whatsappDisplay()}`, text: 'Quickest for short questions. We reply in working hours.' }, ...baseRoutes]
+    : baseRoutes;
+
   return (
     <>
       <section className="sheet-grid border-b-2 border-brand-navy">
@@ -54,7 +61,11 @@ export default function ContactPage() {
             <ul className="mt-6 divide-y-2 divide-brand-navy border-2 border-brand-navy bg-white">
               {routes.map((r) => (
                 <li key={r.href}>
-                  <Link href={r.href} className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-brand-gold/20">
+                  <Link
+                    href={r.href}
+                    {...(r.href.startsWith('https://wa.me') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-brand-gold/20"
+                  >
                     <span>
                       <span className="block break-all font-bold text-brand-navy">{r.title}</span>
                       <span className="mt-1 block text-sm text-ink-soft">{r.text}</span>

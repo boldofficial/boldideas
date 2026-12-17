@@ -3,9 +3,11 @@
 import { db } from '@/lib/db';
 import { users } from '@/lib/db/schema';
 import { desc } from 'drizzle-orm';
+import { requireStaffOrAdmin } from '@/lib/authz';
 
 export async function getAllUsers() {
     try {
+        await requireStaffOrAdmin();
         const data = await db.select({
             id: users.id,
             name: users.name,

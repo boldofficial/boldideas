@@ -143,7 +143,7 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ id
 
   const handleStatusChange = async (newStatus: TicketStatus) => {
     if (!user) return;
-    await updateTicketStatus(id, newStatus, user.id);
+    await updateTicketStatus(id, newStatus);
     fetchData();
   };
 

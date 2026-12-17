@@ -13,7 +13,6 @@ export interface ServicePillar {
     iconName: 'monitor-smartphone' | 'bot' | 'workflow';
     /** The matching entry in the package builder (src/data/catalog.ts). */
     catalogSlug: string;
-    heroImage: string;
     whoItIsFor: string[];
     coreFeatures: ServiceDetail[];
     benefits: string[];
@@ -30,7 +29,6 @@ export const servicePillars: ServicePillar[] = [
     intro: 'Professional websites with clear messaging, fast pages, trust signals and lead capture built into every path.',
     description: 'Your website is your most visible business asset. We build conversion-focused websites with clear service pages, SEO foundations and custom admin dashboards that help businesses look established and capture better leads.',
     iconName: 'monitor-smartphone',
-    heroImage: '/images/bold-ideas-innovations-hero.png',
     whoItIsFor: [
       'Brands that need a high-converting digital presence that reflects their quality',
       'Businesses requiring custom dashboards, client portals, or internal admin panels',
@@ -64,7 +62,6 @@ export const servicePillars: ServicePillar[] = [
     intro: 'AI assistants that answer common questions, qualify leads, collect details, and route requests before your team touches them.',
     description: 'Stop losing leads after hours. Our AI agents handle website chat, sales intake, and support triage. They answer FAQs, qualify prospects and send hot leads straight to your team. We can also train your staff to use AI tools in their daily work.',
     iconName: 'bot',
-    heroImage: '/images/bold-ideas-innovations-hero.png',
     whoItIsFor: [
       'Service providers who depend on consistent lead flow from their website',
       'Small teams overwhelmed by repetitive questions and manual follow-up',
@@ -98,7 +95,6 @@ export const servicePillars: ServicePillar[] = [
     intro: 'Workflows that connect forms, inboxes, calendars, CRMs, documents, and reports so follow-up does not fall through.',
     description: 'Your website, CRM, inbox, and calendar should work as one system. We build connected automations for form submissions, lead routing, booking updates, pipeline stages, task creation, document generation, and performance reporting, so your team spends less time on data entry.',
     iconName: 'workflow',
-    heroImage: '/images/bold-ideas-innovations-hero.png',
     whoItIsFor: [
       'Businesses where staff manually copy data from forms into spreadsheets or CRMs',
       'Operations teams that want to reduce human error in order intake, invoicing, and routing',

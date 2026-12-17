@@ -3,7 +3,14 @@
 import { db } from '@/lib/db';
 import { leads, tasks } from '@/lib/db/schema';
 import { revalidatePath } from 'next/cache';
-import { createNotification } from './notifications';
+import { after } from 'next/server';
+import { createNotification } from '@/lib/notifications';
+import { guardPublicForm, RATE_LIMIT_MESSAGE, trapFromFormData } from '@/lib/form-guard';
+import { emailLeadAcknowledgement, emailTeamAboutLead } from '@/lib/lead-emails';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function getOptionalString(formData: FormData, key: string) {
     const value = formData.get(key);
@@ -13,14 +20,18 @@ function getOptionalString(formData: FormData, key: string) {
 }
 
 export async function submitBooking(formData: FormData) {
-    const name = getOptionalString(formData, 'name') || '';
-    const email = getOptionalString(formData, 'email') || '';
+    const verdict = await guardPublicForm(trapFromFormData(formData));
+    if (verdict === 'spam') return { success: true };
+    if (verdict === 'rate-limited') return { success: false, error: RATE_LIMIT_MESSAGE };
+
+    const name = (getOptionalString(formData, 'name') || '').slice(0, 120);
+    const email = (getOptionalString(formData, 'email') || '').slice(0, 200);
     const date = getOptionalString(formData, 'date') || '';
     const time = getOptionalString(formData, 'time') || '';
-    const notes = getOptionalString(formData, 'notes') || '';
+    const notes = (getOptionalString(formData, 'notes') || '').slice(0, 2000);
 
-    if (!name || !email || !date || !time) {
-        return { success: false, error: 'Missing required fields' };
+    if (!name || !EMAIL_RE.test(email) || !DATE_RE.test(date) || !TIME_RE.test(time)) {
+        return { success: false, error: 'Please add your name, a valid email, a date and a time.' };
     }
 
     const parts = name.trim().split(/\s+/);
@@ -72,6 +83,18 @@ export async function submitBooking(formData: FormData) {
         } catch (notifError) {
             console.error('Failed to send admin notifications:', notifError);
         }
+
+        after(async () => {
+            await emailTeamAboutLead({
+                heading: 'New strategy call booking',
+                name,
+                email,
+                interest: 'Strategy call',
+                details: `Requested: ${date} at ${time}${notes ? `\n\n${notes}` : ''}`,
+                leadId: newLead.id,
+            });
+            await emailLeadAcknowledgement(email, name);
+        });
 
         revalidatePath('/admin/calendar');
         revalidatePath('/admin/crm');

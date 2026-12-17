@@ -1,4 +1,5 @@
-import { getPosts } from "@/actions/blog";
+import type { Metadata } from "next";
+import { getPublishedPosts } from "@/actions/blog";
 import { HomeHero } from "@/components/home/HomeHero";
 import { ServiceTicker } from "@/components/home/ServiceTicker";
 import { OutcomeIndex } from "@/components/home/OutcomeIndex";
@@ -8,6 +9,10 @@ import { PriceStrip } from "@/components/home/PriceStrip";
 import { PartnershipSection } from "@/components/home/PartnershipSection";
 import { LatestWriting } from "@/components/home/LatestWriting";
 import { ClosingCall } from "@/components/home/ClosingCall";
+import { RecentWork } from "@/components/home/RecentWork";
+import { getProjects } from "@/actions/projects";
+import { whatsappDisplay } from "@/lib/contact-channels";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 const baseUrl = "https://getboldideas.com";
 const description =
@@ -38,18 +43,23 @@ const jsonLd = [
   },
 ];
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Bold Ideas | Website and AI partner for your business",
   description,
+  alternates: { canonical: "/" },
+  openGraph: { title: "Bold Ideas | Website and AI partner for your business", description, url: baseUrl, siteName: "Bold Ideas", type: "website", images: [DEFAULT_OG_IMAGE] },
 };
 
 export default async function Home() {
-  const { data: allPosts } = await getPosts();
+  const [{ data: allPosts }, { data: projects }] = await Promise.all([getPublishedPosts(), getProjects()]);
+  // Add the phone to the Organization data only once a WhatsApp number is configured.
+  const telephone = whatsappDisplay();
+  const structuredData = jsonLd.map((item) => (telephone && item["@type"] === "Organization" ? { ...item, telephone } : item));
   const latestPosts = (allPosts ?? []).filter((p) => p.status === "published").slice(0, 3);
 
   return (
     <>
-      {jsonLd.map((item, index) => (
+      {structuredData.map((item, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item) }} />
       ))}
       <HomeHero />
@@ -57,6 +67,7 @@ export default async function Home() {
       <OutcomeIndex />
       <PromisesSection />
       <AudienceSection />
+      <RecentWork projects={projects ?? []} />
       <PriceStrip />
       <PartnershipSection />
       <LatestWriting posts={latestPosts} />

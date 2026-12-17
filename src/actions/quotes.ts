@@ -2,7 +2,8 @@
 
 import { getCatalogService, type Currency } from '@/data/catalog';
 import { computeEstimate, describeEstimate, type Selection } from '@/lib/estimate';
-import { createWebsiteLead } from './crm';
+import { createWebsiteLead } from '@/lib/website-leads';
+import { guardPublicForm, RATE_LIMIT_MESSAGE } from '@/lib/form-guard';
 
 export interface QuoteRequestInput {
   serviceSlug: string;
@@ -13,6 +14,9 @@ export interface QuoteRequestInput {
   phone?: string;
   company?: string;
   message?: string;
+  /** Spam-check fields from <SpamTrap />. */
+  website?: string;
+  startedAt?: string;
 }
 
 export type QuoteRequestResult = { success: true } | { success: false; error: string };
@@ -24,6 +28,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * from the catalogue; whatever total the browser showed is never trusted.
  */
 export async function submitQuoteRequest(input: QuoteRequestInput): Promise<QuoteRequestResult> {
+  const verdict = await guardPublicForm({ website: input?.website, startedAt: input?.startedAt });
+  if (verdict === 'spam') return { success: true };
+  if (verdict === 'rate-limited') return { success: false, error: RATE_LIMIT_MESSAGE };
+
   const name = String(input?.name ?? '').trim().slice(0, 120);
   const email = String(input?.email ?? '').trim().slice(0, 200);
   const currency: Currency = input?.currency === 'NGN' ? 'NGN' : 'USD';

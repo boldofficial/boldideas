@@ -182,7 +182,7 @@ export default function AdminLayout({
         if (!user) return;
         const fetchCounts = async () => {
             const [msgRes, tktRes, invRes] = await Promise.all([
-                getUnreadMessageCount(user.id),
+                getUnreadMessageCount(),
                 getOpenTicketCount(),
                 getPendingInvoiceCount(),
             ]);

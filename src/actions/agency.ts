@@ -4,11 +4,13 @@ import { db } from '@/lib/db';
 import { internalProjects, tasks, campaigns, projectMembers } from '@/lib/db/schema';
 import { eq, desc } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
-import { createNotification } from './notifications';
+import { createNotification } from '@/lib/notifications';
+import { requireStaffOrAdmin } from '@/lib/authz';
 
 // --- Projects ---
 export async function getInternalProjects(clientId?: string) {
     try {
+        await requireStaffOrAdmin();
         let query = db.select().from(internalProjects);
         if (clientId) {
             // @ts-ignore - drizzle type inference sometimes complex with dynamic queries
@@ -49,6 +51,8 @@ export async function createInternalProject(formData: FormData) {
     const memberIds = formData.get('memberIds') as string; // Expecting JSON array or comma-separated
 
     try {
+
+        await requireStaffOrAdmin();
         const [project] = await db.insert(internalProjects).values({
             title,
             description,
@@ -98,6 +102,7 @@ export async function createInternalProject(formData: FormData) {
 // --- Tasks ---
 export async function getTasks(assigneeId?: string) {
     try {
+        await requireStaffOrAdmin();
         let query = db.select().from(tasks);
         if (assigneeId) {
             // @ts-ignore
@@ -116,6 +121,8 @@ export async function createTask(formData: FormData) {
     const priority = formData.get('priority') as string || 'medium';
 
     try {
+
+        await requireStaffOrAdmin();
         await db.insert(tasks).values({
             title,
             status,
@@ -132,6 +139,7 @@ export async function createTask(formData: FormData) {
 // --- Marketing ---
 export async function getCampaigns() {
     try {
+        await requireStaffOrAdmin();
         const data = await db.select().from(campaigns).orderBy(desc(campaigns.createdAt));
         return { success: true, data };
     } catch (error) {
@@ -144,6 +152,8 @@ export async function createCampaign(formData: FormData) {
     const content = formData.get('content') as string;
 
     try {
+
+        await requireStaffOrAdmin();
         await db.insert(campaigns).values({
             subject,
             content,

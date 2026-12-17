@@ -5,8 +5,8 @@ import { milestones, internalProjects, tasks, documents, comments, users, projec
 import { eq, desc, asc, and, sql, or } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { createNotification } from './notifications';
-import { recordActivity } from './activity';
+import { createNotification } from '@/lib/notifications';
+import { recordActivity } from '@/lib/activity';
 import { resend } from '@/lib/resend';
 import { savePublicUpload } from '@/lib/uploads';
 import { requireCurrentUser, requireStaffOrAdmin } from '@/lib/authz';
@@ -140,6 +140,8 @@ export async function addProjectFile(formData: FormData) {
     const url = formData.get('url') as string;
 
     try {
+
+        await requireStaffOrAdmin();
         await db.insert(documents).values({ projectId, name, url, type: 'link' }); // Treat as link for now
         revalidatePath(`/admin/projects/${projectId}`);
         return { success: true };
@@ -247,6 +249,7 @@ export async function postProjectComment(formData: FormData) {
 
 export async function getTaskComments(taskId: string) {
     try {
+        await requireStaffOrAdmin();
         const data = await db.select({
             id: comments.id,
             content: comments.content,
@@ -379,6 +382,12 @@ export async function getProjectTasks(projectId: string) {
 }
 
 export async function createProjectTask(formData: FormData) {
+    try {
+        await requireStaffOrAdmin();
+    } catch {
+        return { success: false, error: 'Unauthorized' };
+    }
+
     const projectId = formData.get('projectId') as string;
     const title = formData.get('title') as string;
     const description = formData.get('description') as string;
@@ -482,6 +491,7 @@ export async function createProjectTask(formData: FormData) {
 
 export async function updateTaskStatus(taskId: string, status: string, projectId: string) {
     try {
+        await requireStaffOrAdmin();
         // Get task info before updating
         const [taskInfo] = await db.select({ title: tasks.title, assigneeId: tasks.assigneeId })
             .from(tasks)
@@ -571,6 +581,7 @@ export async function deleteProjectTask(formData: FormData) {
     const taskId = formData.get('taskId') as string;
     const projectId = formData.get('projectId') as string;
     try {
+        await requireStaffOrAdmin();
         await db.delete(tasks).where(eq(tasks.id, taskId));
         if (projectId && projectId !== 'null') revalidatePath(`/admin/projects/${projectId}`);
         revalidatePath('/admin/tasks');
@@ -592,6 +603,8 @@ export async function updateProjectTask(formData: FormData) {
     const subtasks = formData.get('subtasks') ? JSON.parse(formData.get('subtasks') as string) : null;
 
     try {
+
+        await requireStaffOrAdmin();
         const updateData: any = {
             title,
             description,
@@ -639,6 +652,8 @@ export async function addProjectMember(formData: FormData) {
     const role = formData.get('role') as string || 'member';
 
     try {
+
+        await requireStaffOrAdmin();
         const existing = await db.select().from(projectMembers)
             .where(and(eq(projectMembers.projectId, projectId), eq(projectMembers.userId, userId)));
 
@@ -672,6 +687,8 @@ export async function removeProjectMember(formData: FormData) {
     const projectId = formData.get('projectId') as string;
 
     try {
+
+        await requireStaffOrAdmin();
         await db.delete(projectMembers).where(eq(projectMembers.id, memberId));
         revalidatePath(`/admin/projects/${projectId}`);
         return { success: true };

@@ -4,11 +4,11 @@ import { db } from '@/lib/db';
 import { invoices, invoiceItems, users } from '@/lib/db/schema';
 import { eq, desc, or } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
-import { recordActivity } from './activity';
-import { createNotification } from './notifications';
+import { recordActivity } from '@/lib/activity';
+import { createNotification } from '@/lib/notifications';
 import { resend } from '@/lib/resend';
 import { getCompanySettings } from './financeEnhancements';
-import { calculateNextDueDate } from './recurringInvoices';
+import { calculateNextDueDate } from '@/lib/recurring-invoices';
 import { requireAdmin, requireCurrentUser } from '@/lib/authz';
 
 export async function getInvoices(clientId?: string) {

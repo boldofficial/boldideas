@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { DollarSign, FileText, Plus, Search, Filter, MoreVertical, CheckCircle2, Clock, AlertCircle, X, Download, Eye, RefreshCw } from 'lucide-react';
 import { updateInvoiceStatus, deleteInvoice, getInvoiceDetails } from '@/actions/finance';
-import { recordActivity } from '@/actions/activity';
 import EditInvoiceModal from './EditInvoiceModal';
 import { toast } from 'sonner';
 

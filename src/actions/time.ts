@@ -4,24 +4,25 @@ import { db } from '@/lib/db';
 import { timeLogs, tasks } from '@/lib/db/schema';
 import { eq, desc, and } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
-import { recordActivity } from './activity';
+import { recordActivity } from '@/lib/activity';
+import { requireStaffOrAdmin } from '@/lib/authz';
 
 export async function logTime({
     taskId,
-    userId,
     startTime,
     endTime,
     duration,
     description
 }: {
     taskId: string;
-    userId: string;
     startTime: Date;
     endTime?: Date;
     duration?: string;
     description?: string;
 }) {
     try {
+        // Time is always logged against the signed-in team member, never a caller-supplied id.
+        const { id: userId } = await requireStaffOrAdmin();
         await db.insert(timeLogs).values({
             taskId,
             userId,
@@ -55,6 +56,7 @@ export async function logTime({
 
 export async function getTaskTimeLogs(taskId: string) {
     try {
+        await requireStaffOrAdmin();
         const data = await db.select()
             .from(timeLogs)
             .where(eq(timeLogs.taskId, taskId))
@@ -68,6 +70,7 @@ export async function getTaskTimeLogs(taskId: string) {
 
 export async function getTotalTaskTime(taskId: string) {
     try {
+        await requireStaffOrAdmin();
         const logs = await db.select({
             duration: timeLogs.duration
         })

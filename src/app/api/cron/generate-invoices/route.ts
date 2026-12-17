@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server';
-import { generateRecurringInvoices } from '@/actions/recurringInvoices';
+import { generateRecurringInvoices } from '@/lib/recurring-invoices';
+
+/** Fails closed: with no CRON_SECRET configured, nobody can trigger invoice generation. */
+function isAuthorizedCronKey(key: string | null | undefined) {
+    const secret = process.env.CRON_SECRET;
+    return Boolean(secret) && key === secret;
+}
 
 /**
  * POST /api/cron/generate-invoices
@@ -12,11 +18,10 @@ import { generateRecurringInvoices } from '@/actions/recurringInvoices';
  */
 export async function POST(req: Request) {
     try {
-        // Optional: verify a shared secret to prevent unauthorized calls
         const body = await req.json().catch(() => ({}));
         const key = body.key || req.headers.get('x-cron-key');
 
-        if (process.env.CRON_SECRET && key !== process.env.CRON_SECRET) {
+        if (!isAuthorizedCronKey(key)) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
@@ -49,7 +54,7 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const key = searchParams.get('key');
 
-    if (process.env.CRON_SECRET && key !== process.env.CRON_SECRET) {
+    if (!isAuthorizedCronKey(key)) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 

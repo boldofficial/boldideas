@@ -44,9 +44,9 @@ const cases: Case[] = [
     problem:
       'A playschool, nursery and primary school in Badagry needed a website parents could trust, and one system to run admissions, fees, attendance and report cards.',
     solution:
-      'A school website with programmes, school life, a gallery and online admissions, plus a portal on the school’s own domain running Registra, our school management platform, with separate logins for staff, students and parents.',
+      'A school website with programmes, school life, a gallery and online admissions, plus a portal on the school\'s own domain running Registra, our school management platform, with separate logins for staff, students and parents.',
     result:
-      'Parents apply and log in on the school’s own website, and staff run admissions, fees and results from the same portal.',
+      'Parents apply and log in on the school\'s own website, and staff run admissions, fees and results from the same portal.',
     tags: ['Website', 'School portal', 'Registra'],
     imageUrl: '/work/fruitful-vine.webp',
   },

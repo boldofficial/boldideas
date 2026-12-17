@@ -55,7 +55,7 @@ export const useAuthStore = create<AuthState>((set) => ({
                     // SELF-HEALING: If I am logged in but not admin, check if I should be.
                     // This handles the "I downgraded myself but I am the owner" case.
                     const { claimOrphanedAdminRole } = await import('@/actions/auth');
-                    const claimResult = await claimOrphanedAdminRole(session.user.id);
+                    const claimResult = await claimOrphanedAdminRole();
 
                     if (claimResult.success) {
                         // Refresh state immediately if we claimed it

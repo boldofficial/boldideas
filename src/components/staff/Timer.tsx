@@ -6,10 +6,9 @@ import { logTime } from '@/actions/time';
 
 interface TimerProps {
     taskId: string;
-    userId: string;
 }
 
-export default function Timer({ taskId, userId }: TimerProps) {
+export default function Timer({ taskId }: TimerProps) {
     const [isActive, setIsActive] = useState(false);
     const [seconds, setSeconds] = useState(0);
     const [startTime, setStartTime] = useState<Date | null>(null);
@@ -42,7 +41,6 @@ export default function Timer({ taskId, userId }: TimerProps) {
             const endTime = new Date();
             const result = await logTime({
                 taskId,
-                userId,
                 startTime,
                 endTime,
                 duration: seconds.toString(),

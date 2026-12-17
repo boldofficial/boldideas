@@ -5,6 +5,7 @@ import { trainingRegistrations } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { requireStaffOrAdmin } from '@/lib/authz';
 
 const registrationSchema = z.object({
   fullName: z.string().min(2, 'Full name is required'),
@@ -61,6 +62,7 @@ export async function getTrainingRegistrations(filters?: {
   status?: string;
   mode?: string;
 }) {
+    await requireStaffOrAdmin();
   const query = db.select().from(trainingRegistrations);
 
   if (filters?.search) {
@@ -78,6 +80,7 @@ export async function updateRegistrationStatus(
   status: string,
   adminNotes?: string
 ) {
+    await requireStaffOrAdmin();
   await db
     .update(trainingRegistrations)
     .set({
@@ -91,6 +94,7 @@ export async function updateRegistrationStatus(
 }
 
 export async function deleteRegistration(id: string) {
+    await requireStaffOrAdmin();
   await db
     .delete(trainingRegistrations)
     .where(eq(trainingRegistrations.id, id));

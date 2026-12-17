@@ -1,5 +1,12 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import LegalPage from '@/components/shared/LegalPage';
+
+export const metadata: Metadata = {
+  title: 'Terms of service | Bold Ideas',
+  description: 'The terms that apply when you use the Bold Ideas website and services.',
+  alternates: { canonical: '/terms' },
+};
 
 export default function TermsOfService() {
   const content = [

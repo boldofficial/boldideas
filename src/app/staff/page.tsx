@@ -34,8 +34,8 @@ export default function StaffDashboard() {
             const fetchData = async () => {
                 setLoading(true);
                 const [tasksResult, statsResult] = await Promise.all([
-                    getStaffTasks(user.id),
-                    getStaffStats(user.id)
+                    getStaffTasks(),
+                    getStaffStats()
                 ]);
                 setTasks(tasksResult.data || []);
                 setStats(statsResult.data || null);
@@ -72,7 +72,7 @@ export default function StaffDashboard() {
             }
             // Refresh stats
             if (user) {
-                const statsResult = await getStaffStats(user.id);
+                const statsResult = await getStaffStats();
                 setStats(statsResult.data || null);
             }
         }
@@ -347,7 +347,7 @@ export default function StaffDashboard() {
                                             <span>Task Timer</span>
                                             <span className="text-brand-navy bg-slate-100 px-2 py-0.5 rounded">LOGGED: {Math.floor(totalSeconds / 3600)}H {Math.floor((totalSeconds % 3600) / 60)}M</span>
                                         </div>
-                                        {user && <Timer taskId={selectedTask.id} userId={user.id} />}
+                                        {user && <Timer taskId={selectedTask.id} />}
                                     </div>
 
                                     {/* Quick Actions */}

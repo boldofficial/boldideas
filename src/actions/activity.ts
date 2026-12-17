@@ -6,39 +6,6 @@ import { eq, desc, and } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { requireStaffOrAdmin } from '@/lib/authz';
 
-export async function recordActivity({
-    userId,
-    action,
-    details,
-    projectId,
-    taskId
-}: {
-    userId: string | null;
-    action: string;
-    details?: any;
-    projectId?: string;
-    taskId?: string;
-}) {
-    try {
-        await db.insert(activityLog).values({
-            userId: userId || null, // Allow null for system activities
-            action,
-            details: details || {},
-            projectId: projectId || null,
-            taskId: taskId || null
-        });
-
-        if (projectId) revalidatePath(`/admin/projects/${projectId}`);
-        revalidatePath('/admin');
-        revalidatePath('/staff');
-
-        return { success: true };
-    } catch (error) {
-        console.error('recordActivity error:', error);
-        return { success: false, error: 'Failed to record activity' };
-    }
-}
-
 export async function getGlobalActivity(limit = 20) {
     try {
         await requireStaffOrAdmin();
@@ -64,6 +31,7 @@ export async function getGlobalActivity(limit = 20) {
 
 export async function getProjectActivity(projectId: string) {
     try {
+        await requireStaffOrAdmin();
         const data = await db.select({
             id: activityLog.id,
             action: activityLog.action,
