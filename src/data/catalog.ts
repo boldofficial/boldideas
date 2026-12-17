@@ -43,13 +43,12 @@ export const catalog: CatalogService[] = [
     name: 'Business website',
     tagline: 'A fast, mobile-first site you can edit yourself.',
     base: {
-      id: 'website-base', name: 'Website base', detail: 'Up to 5 pages',
-      oneTime: m(250_000, 795), timeline: '2 to 3 weeks',
-      includes: ['Up to 5 pages, mobile-first', 'Content editor (CMS)', 'Contact form and WhatsApp button', 'Basic on-page SEO', '30 days of support after launch'],
+      id: 'website-base', name: 'Website base', detail: 'Up to 8 pages, plus legal pages',
+      oneTime: m(350_000, 795), timeline: '2 to 3 weeks',
+      includes: ['Custom design built around your brand', 'Up to 8 pages, mobile-first', 'Privacy, terms and cookie pages included', 'Content editor (CMS)', 'Contact form and WhatsApp button', 'Basic on-page SEO', '30 days of support after launch'],
     },
     addOns: [
-      { id: 'extra-page', name: 'Extra pages', detail: 'Each page beyond the first 5', oneTime: m(25_000, 75), perUnit: { unitLabel: 'page', max: 30 } },
-      { id: 'custom-design', name: 'Custom branded design', detail: 'Designed from scratch around your brand', oneTime: m(100_000, 350) },
+      { id: 'extra-page', name: 'Extra pages', detail: 'Each page beyond the first 8', oneTime: m(25_000, 75), perUnit: { unitLabel: 'page', max: 30 } },
       { id: 'blog', name: 'Blog', detail: 'Articles, categories and author pages', oneTime: m(50_000, 150) },
       { id: 'booking', name: 'Online booking', detail: 'Appointments with calendar sync', oneTime: m(75_000, 250) },
       { id: 'payments', name: 'Online payments', detail: 'Paystack or Stripe checkout', oneTime: m(75_000, 250) },
