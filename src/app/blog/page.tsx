@@ -1,5 +1,6 @@
 import { getPublishedPosts } from '@/actions/blog';
 import BlogIndexPage from '@/components/BlogIndexPage';
+import { DEFAULT_OG_IMAGE } from '@/lib/site';
 
 const baseUrl = 'https://getboldideas.com';
 
@@ -16,14 +17,7 @@ export const metadata = {
       "Practical articles on websites, AI agents, and workflow automation for local businesses.",
     url: `${baseUrl}/blog`,
     siteName: "Bold Ideas",
-    images: [
-      {
-        url: `${baseUrl}/images/boldideas_logo.png`,
-        width: 1536,
-        height: 1024,
-        alt: "Bold Ideas - Blog",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
     locale: "en_US",
     type: "website",
   },
@@ -32,7 +26,7 @@ export const metadata = {
     title: "Blog — Bold Ideas",
     description:
       "Practical articles on websites, AI agents, and workflow automation for local businesses.",
-    images: [`${baseUrl}/images/boldideas_logo.png`],
+    images: [DEFAULT_OG_IMAGE.url],
   },
   keywords: [
     "small business blog",

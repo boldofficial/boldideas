@@ -48,7 +48,12 @@ export function PartsList({ service, selection, currency, onChange }: Props) {
         ))}
       </ul>
 
-      <div className="mt-4 flex items-end justify-between gap-4" aria-live="polite">
+      {/* On phones the total sticks to the bottom of the screen while the list scrolls;
+          the right padding leaves room for the chat button that sits over it. */}
+      <div
+        className="sticky bottom-0 z-10 -mx-5 mt-4 flex items-end justify-between gap-4 border-t-2 border-brand-navy bg-white py-3 pl-5 pr-20 lg:static lg:mx-0 lg:border-t-0 lg:p-0"
+        aria-live="polite"
+      >
         <div>
           <p className="text-sm font-semibold text-brand-navy">Your estimate</p>
           {estimate.discount > 0 && (

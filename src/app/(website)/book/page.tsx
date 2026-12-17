@@ -2,10 +2,15 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calendar, Sparkles, ShieldCheck } from 'lucide-react';
 import BookingForm from '@/components/BookingForm';
+import { DEFAULT_OG_IMAGE } from '@/lib/site';
+
+const description = "Schedule a free strategy call. We'll help you map out a website, AI agent, and automation plan for your small business.";
 
 export const metadata = {
     title: "Book a Strategy Call | Bold Ideas",
-    description: "Schedule a free strategy call. We'll help you map out a website, AI agent, and automation plan for your small business.",
+    description,
+    alternates: { canonical: "/book" },
+    openGraph: { title: "Book a free call with Bold Ideas", description, url: "https://getboldideas.com/book", siteName: "Bold Ideas", type: "website", images: [DEFAULT_OG_IMAGE] },
 };
 
 export default function BookPage() {

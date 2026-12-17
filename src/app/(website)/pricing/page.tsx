@@ -3,11 +3,16 @@ import { SoftwareTiers } from '@/components/pricing/SoftwareTiers';
 import { PaymentTerms } from '@/components/pricing/PaymentTerms';
 import { PricingFaq } from '@/components/pricing/PricingFaq';
 import { catalog } from '@/data/catalog';
+import { DEFAULT_OG_IMAGE } from '@/lib/site';
+
+const description =
+  'Start from a base website, AI receptionist, automation or AI video package and add only the parts you need. Live estimates in Naira and US dollars.';
 
 export const metadata = {
   title: 'Build a package | Bold Ideas pricing',
-  description:
-    'Start from a base website, AI receptionist, automation or AI video package and add only the parts you need. Live estimates in Naira and US dollars.',
+  description,
+  alternates: { canonical: '/pricing' },
+  openGraph: { title: 'Bold Ideas pricing: build your package', description, url: 'https://getboldideas.com/pricing', siteName: 'Bold Ideas', type: 'website', images: [DEFAULT_OG_IMAGE] },
 };
 
 // Older links used the service page slugs; map them onto the builder's.

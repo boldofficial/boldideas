@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { submitBooking } from '@/actions/booking';
+import { SpamTrap } from '@/components/common/SpamTrap';
 
 interface FormProps {
   className?: string;
@@ -23,14 +24,14 @@ export const BookingForm: React.FC<FormProps> = ({ className = '', dark = false 
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('sending');
     setErrorMessage('');
 
     try {
-      const formBody = new FormData();
-      Object.entries(formData).forEach(([key, value]) => formBody.append(key, value));
+      // Read the form itself so the spam-check fields are included.
+      const formBody = new FormData(e.currentTarget);
 
       const result = await submitBooking(formBody);
 
@@ -68,7 +69,8 @@ export const BookingForm: React.FC<FormProps> = ({ className = '', dark = false 
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-3">
+      <form onSubmit={handleSubmit} className="relative space-y-3">
+        <SpamTrap />
         {/* Row 1: Name & Email */}
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">

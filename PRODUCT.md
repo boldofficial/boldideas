@@ -42,7 +42,7 @@ The pricing model expresses this: one base package per service, plus clearly pri
 ## Brand Commitments
 
 - Name: Bold Ideas (also "Bold Ideas / Innovations" in the catalogue). Logo at `public/boldideas_logo.png`.
-- Existing brand colours to keep: navy `#072a52`, gold `#f9ba51` (from the team's rebrand notes: change layout and feel, keep the colour scheme).
+- Existing brand colours to keep: navy `#072a52`, gold `#f9ba51` (from the team's rebrand notes in `docs/archive/rebrand.md`: change layout and feel, keep the colour scheme).
 
 ## Evidence on Hand
 

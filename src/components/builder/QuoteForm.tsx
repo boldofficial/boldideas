@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { submitQuoteRequest } from '@/actions/quotes';
+import { SpamTrap } from '@/components/common/SpamTrap';
 import type { Currency } from '@/data/catalog';
 import type { Selection } from '@/lib/estimate';
 import { Input } from '@/components/ui/input';
@@ -37,6 +38,8 @@ export function QuoteForm({ serviceSlug, serviceName, selection, currency, onCan
         phone: String(data.get('phone') ?? ''),
         company: String(data.get('company') ?? ''),
         message: String(data.get('message') ?? ''),
+        website: String(data.get('website') ?? ''),
+        startedAt: String(data.get('startedAt') ?? ''),
       });
       if (result.success) setSent(true);
       else setError(result.error);
@@ -55,7 +58,8 @@ export function QuoteForm({ serviceSlug, serviceName, selection, currency, onCan
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-4 space-y-2.5" noValidate>
+    <form onSubmit={handleSubmit} className="relative mt-4 space-y-2.5" noValidate>
+      <SpamTrap />
       <p className="text-sm text-ink">Where should we send your confirmed quote?</p>
       <Input name="name" required autoComplete="name" placeholder="Your name" aria-label="Your name" className={field} />
       <Input name="email" type="email" required autoComplete="email" placeholder="Email" aria-label="Email" className={field} />

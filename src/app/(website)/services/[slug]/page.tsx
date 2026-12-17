@@ -6,6 +6,7 @@ import { PackageBuilder } from "@/components/builder/PackageBuilder";
 import { ServiceSpec } from "@/components/services/ServiceSpec";
 import { ServiceFaq } from "@/components/services/ServiceFaq";
 import { ClosingCall } from "@/components/home/ClosingCall";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 const baseUrl = "https://getboldideas.com";
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     alternates: { canonical: `/services/${slug}` },
-    openGraph: { title, description, url: `${baseUrl}/services/${slug}`, siteName: "Bold Ideas", type: "website" },
+    openGraph: { title, description, url: `${baseUrl}/services/${slug}`, siteName: "Bold Ideas", type: "website", images: [DEFAULT_OG_IMAGE] },
   };
 }
 

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { WHATSAPP_GREETING, whatsappDisplay, whatsappUrl } from '@/lib/contact-channels';
 
 const columns = [
   {
@@ -32,6 +33,7 @@ const columns = [
 ];
 
 export default function Footer() {
+  const whatsapp = whatsappUrl(WHATSAPP_GREETING);
   return (
     <footer className="bg-brand-navy text-paper">
       <div className="mx-auto grid max-w-[1320px] gap-10 px-5 py-14 md:grid-cols-[1fr_auto] md:px-8">
@@ -66,6 +68,14 @@ export default function Footer() {
             <dd className="border-b border-paper/40 px-4 py-2.5">
               <a href="mailto:admin@getboldideas.com" className="hover:underline">admin@getboldideas.com</a>
             </dd>
+            {whatsapp && (
+              <>
+                <dt className="border-b border-r border-paper/40 px-4 py-2.5 text-paper/70">WhatsApp</dt>
+                <dd className="border-b border-paper/40 px-4 py-2.5">
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hover:underline">{whatsappDisplay()}</a>
+                </dd>
+              </>
+            )}
             <dt className="border-r border-paper/40 px-4 py-2.5 text-paper/70">Prices</dt>
             <dd className="px-4 py-2.5">Naira and US dollars</dd>
           </dl>

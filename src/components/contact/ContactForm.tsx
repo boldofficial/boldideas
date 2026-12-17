@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { createWebsiteLead } from '@/actions/crm';
+import { submitContactForm } from '@/actions/contact';
+import { SpamTrap } from '@/components/common/SpamTrap';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -39,14 +40,13 @@ export function ContactForm() {
       return;
     }
     body.set('message', message);
-    body.set('source', 'website_contact_form');
     body.set('serviceInterest', serviceInterest(ctx.service, ctx.type));
     for (const key of ['service', 'type', 'features'] as const) if (ctx[key]) body.set(key, ctx[key]);
 
     setError(null);
     start(async () => {
       try {
-        const result = await createWebsiteLead(body);
+        const result = await submitContactForm(body);
         if (result.success) setSent(true);
         else setError(result.error || 'Please check your details and try again.');
       } catch {
@@ -68,7 +68,8 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} className="relative space-y-5" noValidate>
+      <SpamTrap />
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={label}>Your name *</label>

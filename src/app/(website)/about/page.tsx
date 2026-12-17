@@ -4,6 +4,7 @@ import { process, faq } from "@/components/about/aboutContent";
 import { TailoredSection } from "@/components/home/TailoredSection";
 import { ServiceFaq } from "@/components/services/ServiceFaq";
 import { ClosingCall } from "@/components/home/ClosingCall";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 const description =
   "Bold Ideas is a technology and AI studio. We build websites, AI receptionists, automation, software and AI video, tailored to how each business works.";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "About | Bold Ideas",
   description,
   alternates: { canonical: "/about" },
-  openGraph: { title: "About Bold Ideas", description, url: "https://getboldideas.com/about", siteName: "Bold Ideas", type: "website" },
+  openGraph: { title: "About Bold Ideas", description, url: "https://getboldideas.com/about", siteName: "Bold Ideas", type: "website", images: [DEFAULT_OG_IMAGE] },
 };
 
 export default function AboutPage() {

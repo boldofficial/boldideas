@@ -5,6 +5,7 @@ import { ProjectCard } from '@/components/work/ProjectCard';
 import { ClosingCall } from '@/components/home/ClosingCall';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { OwnProducts } from '@/components/work/OwnProducts';
+import { DEFAULT_OG_IMAGE } from '@/lib/site';
 
 const description =
   'Case studies of websites, AI receptionists, automation and software built by Bold Ideas: the problem each client had, what we built and what changed.';
@@ -13,12 +14,14 @@ export const metadata: Metadata = {
   title: 'Work | Bold Ideas',
   description,
   alternates: { canonical: '/projects' },
-  openGraph: { title: 'Work by Bold Ideas', description, url: 'https://getboldideas.com/projects', siteName: 'Bold Ideas', type: 'website' },
+  openGraph: { title: 'Work by Bold Ideas', description, url: 'https://getboldideas.com/projects', siteName: 'Bold Ideas', type: 'website', images: [DEFAULT_OG_IMAGE] },
 };
 
 export default async function WorkPage() {
-  const { data } = await getProjects();
+  const { success, data } = await getProjects();
   const projects = data ?? [];
+  // A failed query is not the same as having no case studies; say which one it is.
+  const loadFailed = !success;
 
   return (
     <>
@@ -45,11 +48,12 @@ export default async function WorkPage() {
         ) : (
           <div className="max-w-3xl border-2 border-dashed border-brand-navy/50 bg-white p-8 md:p-12">
             <h2 className="font-display text-3xl font-extrabold leading-tight text-brand-navy md:text-4xl">
-              Case studies are on their way
+              {loadFailed ? 'Our case studies did not load' : 'Case studies are on their way'}
             </h2>
             <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-ink">
-              They will appear here as we publish them. Until then, book a call and we will walk you through work similar to
-              what you need.
+              {loadFailed
+                ? 'Something went wrong on our side. Please refresh the page in a minute, or book a call and we will walk you through work similar to what you need.'
+                : 'They will appear here as we publish them. Until then, book a call and we will walk you through work similar to what you need.'}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Magnetic>

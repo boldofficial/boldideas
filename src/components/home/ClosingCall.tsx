@@ -1,9 +1,11 @@
 import { RevealWords } from '@/components/motion/RevealWords';
 import Link from 'next/link';
 import { Magnetic } from '@/components/motion/Magnetic';
+import { WHATSAPP_GREETING, whatsappUrl } from '@/lib/contact-channels';
 
 /** The page's close: one decision, two ways to make it. */
 export function ClosingCall() {
+  const whatsapp = whatsappUrl(WHATSAPP_GREETING);
   return (
     <section className="mx-auto max-w-[1320px] px-5 py-16 md:px-8 md:py-24">
       <div className="grid gap-8 border-2 border-brand-navy bg-white p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-12">
@@ -25,6 +27,11 @@ export function ClosingCall() {
           <Link href="/pricing" className="border-2 border-brand-navy px-6 py-3.5 text-center font-bold text-brand-navy transition-colors hover:bg-brand-navy/5">
             Build a package
           </Link>
+          {whatsapp && (
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="py-1 text-center text-sm font-semibold text-brand-navy underline hover:text-ink">
+              Or message us on WhatsApp
+            </a>
+          )}
         </div>
       </div>
     </section>

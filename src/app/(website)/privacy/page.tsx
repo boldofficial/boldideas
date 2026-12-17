@@ -1,5 +1,12 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import LegalPage from '@/components/shared/LegalPage';
+
+export const metadata: Metadata = {
+  title: 'Privacy policy | Bold Ideas',
+  description: 'How Bold Ideas collects, uses and protects the information you share with us.',
+  alternates: { canonical: '/privacy' },
+};
 
 export default function PrivacyPolicy() {
   const content = [

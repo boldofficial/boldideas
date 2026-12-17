@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: "Bold Ideas | Websites, AI receptionists, automation and AI video",
   description:
     "A technology and AI studio. Start from a base package and add only what your business needs. Transparent prices in Naira and US dollars.",
+  // Pages that set their own openGraph keep these defaults; the share image comes from app/opengraph-image.tsx.
+  openGraph: { siteName: "Bold Ideas", type: "website", locale: "en" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
