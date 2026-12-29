@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useState } from 'react';
 import type { Currency } from '@/data/catalog';
+import { allowedCurrency } from '@/lib/currency/config';
 
 interface CurrencyState {
   currency: Currency;
@@ -11,9 +12,10 @@ interface CurrencyState {
 const CurrencyContext = createContext<CurrencyState | null>(null);
 
 export function CurrencyProvider({ initial, children }: { initial: Currency; children: React.ReactNode }) {
-  const [currency, setState] = useState<Currency>(initial);
+  const [currency, setState] = useState<Currency>(allowedCurrency(initial));
 
-  const setCurrency = useCallback((c: Currency) => {
+  const setCurrency = useCallback((requested: Currency) => {
+    const c = allowedCurrency(requested);
     setState(c);
     // One year; read on the server so the next page renders in this currency.
     document.cookie = `bi_currency=${c}; path=/; max-age=31536000; samesite=lax`;

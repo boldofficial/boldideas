@@ -3,6 +3,7 @@
 import { useCurrency } from './CurrencyProvider';
 import type { Currency } from '@/data/catalog';
 import { cn } from '@/lib/utils';
+import { SHOW_NAIRA_PRICES } from '@/lib/currency/config';
 
 const options: { value: Currency; label: string; name: string }[] = [
   { value: 'NGN', label: '₦ NGN', name: 'Naira' },
@@ -11,6 +12,8 @@ const options: { value: Currency; label: string; name: string }[] = [
 
 export function CurrencySwitch({ tone = 'ink', className }: { tone?: 'ink' | 'paper'; className?: string }) {
   const { currency, setCurrency } = useCurrency();
+  // With one currency there is nothing to switch.
+  if (!SHOW_NAIRA_PRICES) return null;
 
   return (
     <div

@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { HeroDrawing } from './HeroDrawing';
 import { Magnetic } from '@/components/motion/Magnetic';
+import { PRICE_CURRENCIES } from '@/lib/currency/config';
 
-const facts = ['Senior people on every project', 'Prices published in Naira and dollars', 'Support that continues after launch'];
+const facts = ['Senior people on every project', `Prices published in ${PRICE_CURRENCIES}`, 'Support that continues after launch'];
 
 /** First viewport: who we are and what we do, with the mascot and its orbit of services beside it. */
 export function HomeHero() {

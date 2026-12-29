@@ -3,6 +3,8 @@
 import { GoogleGenAI } from "@google/genai";
 import { catalog } from "@/data/catalog";
 import { isRateLimited } from "@/lib/form-guard";
+import { SHOW_NAIRA_PRICES } from "@/lib/currency/config";
+import type { Money } from "@/data/catalog";
 
 // Override with GEMINI_CHAT_MODEL when Google retires this one.
 const MODEL = process.env.GEMINI_CHAT_MODEL || "gemini-2.5-flash";
@@ -15,18 +17,25 @@ const MAX_HISTORY_CHARS = 2000;
 const naira = new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 });
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
+/** A price as Seth may quote it: dollars only while Naira prices are hidden. */
+const price = (m: Money) => (SHOW_NAIRA_PRICES ? `${naira.format(m.NGN)} / ${dollars.format(m.USD)}` : dollars.format(m.USD));
+
+const CURRENCY_NOTE = SHOW_NAIRA_PRICES
+  ? "Nigerian clients are quoted in Naira; everyone else in US dollars."
+  : "Prices are listed in US dollars. If a visitor asks about paying in Naira, suggest they ask the team through /contact or a booked call.";
+
 /** One line per service, built from the price list so Seth never quotes a stale price. */
 function describeServices() {
   return catalog
     .map((s) => {
-      const monthly = s.base.monthly ? ` plus ${naira.format(s.base.monthly.NGN)} / ${dollars.format(s.base.monthly.USD)} a month` : "";
+      const monthly = s.base.monthly ? ` plus ${price(s.base.monthly)} a month` : "";
       const addOns = s.addOns.map((a) => a.name.toLowerCase()).join(", ");
-      return `- ${s.name}: ${s.tagline} Starts at ${naira.format(s.base.oneTime.NGN)} / ${dollars.format(s.base.oneTime.USD)}${monthly} (${s.base.detail}, ${s.base.timeline}). Includes: ${s.base.includes.join("; ")}. Optional add-ons: ${addOns}. ${s.billedSeparately}`;
+      return `- ${s.name}: ${s.tagline} Starts at ${price(s.base.oneTime)}${monthly} (${s.base.detail}, ${s.base.timeline}). Includes: ${s.base.includes.join("; ")}. Optional add-ons: ${addOns}. ${s.billedSeparately}`;
     })
     .join("\n");
 }
 
-const SYSTEM_INSTRUCTION = `You are Seth, the website assistant for Bold Ideas, a technology and AI studio. Bold Ideas builds business websites, AI receptionists, workflow automation, software and AI video for small businesses and institutions. Nigerian clients are quoted in Naira; everyone else in US dollars.
+const SYSTEM_INSTRUCTION = `You are Seth, the website assistant for Bold Ideas, a technology and AI studio. Bold Ideas builds business websites, AI receptionists, workflow automation, software and AI video for small businesses and institutions. ${CURRENCY_NOTE}
 
 Services and starting prices:
 ${describeServices()}

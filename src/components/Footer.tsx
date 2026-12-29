@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { WHATSAPP_GREETING, whatsappDisplay, whatsappUrl } from '@/lib/contact-channels';
+import { PRICE_CURRENCIES } from '@/lib/currency/config';
 
 const columns = [
   {
@@ -77,7 +78,7 @@ export default function Footer() {
               </>
             )}
             <dt className="border-r border-paper/40 px-4 py-2.5 text-paper/70">Prices</dt>
-            <dd className="px-4 py-2.5">Naira and US dollars</dd>
+            <dd className="px-4 py-2.5">{PRICE_CURRENCIES}</dd>
           </dl>
         </div>
       </div>

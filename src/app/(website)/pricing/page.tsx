@@ -4,9 +4,10 @@ import { PaymentTerms } from '@/components/pricing/PaymentTerms';
 import { PricingFaq } from '@/components/pricing/PricingFaq';
 import { catalog } from '@/data/catalog';
 import { DEFAULT_OG_IMAGE } from '@/lib/site';
+import { PRICE_CURRENCIES } from '@/lib/currency/config';
 
 const description =
-  'Start from a base website, AI receptionist, automation or AI video package and add only the parts you need. Live estimates in Naira and US dollars.';
+  `Start from a base website, AI receptionist, automation or AI video package and add only the parts you need. Live estimates in ${PRICE_CURRENCIES}.`;
 
 export const metadata = {
   title: 'Build a package | Bold Ideas pricing',

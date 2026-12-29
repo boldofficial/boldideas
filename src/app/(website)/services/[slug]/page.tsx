@@ -7,6 +7,7 @@ import { ServiceSpec } from "@/components/services/ServiceSpec";
 import { ServiceFaq } from "@/components/services/ServiceFaq";
 import { ClosingCall } from "@/components/home/ClosingCall";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
+import { PRICE_CURRENCIES } from "@/lib/currency/config";
 
 const baseUrl = "https://getboldideas.com";
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!service) return { title: "Service not found" };
 
   const title = `${service.title} | Bold Ideas`;
-  const description = `${service.intro} Base package plus clearly priced add-ons, in Naira and US dollars.`;
+  const description = `${service.intro} Base package plus clearly priced add-ons, in ${PRICE_CURRENCIES}.`;
   return {
     title,
     description,
