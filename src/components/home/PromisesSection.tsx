@@ -1,4 +1,5 @@
 import { RevealWords } from '@/components/motion/RevealWords';
+import { PRICE_CURRENCIES } from '@/lib/currency/config';
 
 const promises = [
   {
@@ -11,7 +12,7 @@ const promises = [
   },
   {
     title: 'Fair, visible prices',
-    text: 'Every base package and add-on has a published price in Naira and dollars, so you know the cost before the first call.',
+    text: `Every base package and add-on has a published price in ${PRICE_CURRENCIES}, so you know the cost before the first call.`,
   },
 ];
 

@@ -1,11 +1,12 @@
 import { ServiceIndex } from "@/components/home/ServiceIndex";
 import { TailoredSection } from "@/components/home/TailoredSection";
 import { ClosingCall } from "@/components/home/ClosingCall";
+import { PRICE_CURRENCIES } from "@/lib/currency/config";
 
 export const metadata = {
   title: "Services | Bold Ideas",
   description:
-    "Business websites, AI receptionists, workflow automation, AI video, and software. Each starts from a base package with clearly priced add-ons, in Naira and US dollars.",
+    `Business websites, AI receptionists, workflow automation, AI video, and software. Each starts from a base package with clearly priced add-ons, in ${PRICE_CURRENCIES}.`,
   alternates: { canonical: "/services" },
 };
 

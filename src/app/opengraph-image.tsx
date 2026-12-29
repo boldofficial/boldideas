@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
+import { PRICE_CURRENCIES } from '@/lib/currency/config';
 
 // The default link-preview card for every page that does not set its own.
 export const alt = 'Bold Ideas: websites, AI receptionists, automation and AI video for your business';
@@ -24,7 +25,7 @@ export default async function OpengraphImage() {
           The website and AI partner for your business
         </div>
         <div style={{ display: 'flex', marginTop: 28, fontSize: 30, color: '#3d5168' }}>
-          Websites · AI receptionists · Automation · AI video. Prices in Naira and US dollars.
+          Websites · AI receptionists · Automation · AI video. Prices in {PRICE_CURRENCIES}.
         </div>
       </div>
     ),

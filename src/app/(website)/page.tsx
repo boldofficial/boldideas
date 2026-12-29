@@ -13,10 +13,11 @@ import { RecentWork } from "@/components/home/RecentWork";
 import { getProjects } from "@/actions/projects";
 import { whatsappDisplay } from "@/lib/contact-channels";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
+import { PRICE_CURRENCIES } from "@/lib/currency/config";
 
 const baseUrl = "https://getboldideas.com";
 const description =
-  "Bold Ideas is the website and AI partner for small businesses and institutions: websites, AI receptionists, automation, software and AI video, fitted to how you work and supported after launch. Prices published in Naira and US dollars.";
+  `Bold Ideas is the website and AI partner for small businesses and institutions: websites, AI receptionists, automation, software and AI video, fitted to how you work and supported after launch. Prices published in ${PRICE_CURRENCIES}.`;
 
 const jsonLd = [
   {

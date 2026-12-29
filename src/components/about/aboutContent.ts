@@ -1,3 +1,4 @@
+import { SHOW_NAIRA_PRICES } from '@/lib/currency/config';
 export const process = [
   {
     title: 'Map the business reality',
@@ -31,7 +32,9 @@ export const faq = [
   {
     question: 'Do you work with clients outside Nigeria?',
     answer:
-      'Yes. We work remotely with clients in Nigeria and abroad. Clients in Nigeria are quoted in Naira; everyone else is quoted in US dollars.',
+      SHOW_NAIRA_PRICES
+        ? 'Yes. We work remotely with clients in Nigeria and abroad. Clients in Nigeria are quoted in Naira; everyone else is quoted in US dollars.'
+        : 'Yes. We work remotely with clients in Nigeria and abroad. Prices on this site are listed in US dollars.',
   },
   {
     question: 'How long does a typical project take?',

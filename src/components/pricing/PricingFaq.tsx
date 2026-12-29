@@ -1,4 +1,5 @@
 import { RevealWords } from '@/components/motion/RevealWords';
+import { SHOW_NAIRA_PRICES } from '@/lib/currency/config';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const faq = [
@@ -8,6 +9,7 @@ const faq = [
   },
   {
     q: 'Why are Naira and dollar prices different?',
+    nairaOnly: true,
     a: 'Each price is set for its own market, not converted at the day’s exchange rate. Clients in Nigeria pay in Naira; clients elsewhere pay in US dollars.',
   },
   {
@@ -29,7 +31,7 @@ export function PricingFaq() {
     <section className="mx-auto grid max-w-[1320px] gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <h2 className="font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.02em] text-brand-navy md:text-5xl"><RevealWords text="Questions about pricing" /></h2>
       <Accordion type="single" collapsible className="border-t-2 border-brand-navy">
-        {faq.map((f) => (
+        {faq.filter((f) => SHOW_NAIRA_PRICES || !f.nairaOnly).map((f) => (
           <AccordionItem key={f.q} value={f.q} className="border-b border-rule">
             <AccordionTrigger className="py-5 text-left text-lg font-bold text-brand-navy hover:no-underline">{f.q}</AccordionTrigger>
             <AccordionContent className="max-w-[65ch] pb-5 text-base leading-relaxed text-ink">{f.a}</AccordionContent>
